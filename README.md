@@ -1,6 +1,29 @@
 # TechShop
 
-Chạy các lệnh Docker Compose tại thư mục chứa tệp này. Trang cửa hàng ở [http://127.0.0.1:8000](http://127.0.0.1:8000), trang quản trị ở [/admin](http://127.0.0.1:8000/admin).
+## Chạy lần đầu trên Windows
+
+Cài Git và Docker Desktop, mở Docker Desktop ở chế độ Linux containers. Cần mạng để tải image và thư viện lần đầu. Mở PowerShell tại thư mục muốn lưu dự án rồi chạy lần lượt các lệnh dưới đây. Nếu đã clone, chỉ cần mở PowerShell trong thư mục chứa `setup.ps1` và chạy lệnh cuối.
+
+```powershell
+git clone https://github.com/PhungVanTrong1222/Group-KiemThu.git
+Set-Location Group-KiemThu
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\setup.ps1
+```
+
+Lệnh cuối chỉ đặt chính sách chạy script cho tiến trình PowerShell vừa mở. Nếu máy đã cho phép chạy script cục bộ, có thể dùng trực tiếp `.\setup.ps1`.
+
+Script tạo `.env` riêng, dựng ứng dụng, cài thư viện, chờ SQL Server, khởi tạo TechShopDB và nhập danh mục kèm ảnh. Khi hiện **TechShop đã sẵn sàng**, mở các địa chỉ script in ra. Mặc định là [cửa hàng](http://127.0.0.1:8000), [quản trị](http://127.0.0.1:8000/admin) và [mô phỏng thanh toán, giao hàng](http://127.0.0.1:8001).
+
+| Tài khoản mẫu trên máy mới | Email | Mật khẩu ban đầu |
+| --- | --- | --- |
+| Chủ cửa hàng | `admin@techshop.vn` | `admin123` |
+| Khách hàng | `customer@example.com` | `customer123` |
+
+Các tài khoản này chỉ dùng cục bộ. Mỗi máy có dữ liệu riêng. Đơn hàng, người dùng và ảnh tải lên từ máy khác không được sao chép. Không chia sẻ `.env` hoặc đưa tệp này lên Git.
+
+- **Cổng đang bận** — Khi tạo `.env`, script tự dò cổng trống gần 8000, 8001 và 1433. Có thể chọn trước bằng `.\setup.ps1 -WebPort 8080 -SimulatorPort 8081 -SqlPort 14330`. Nếu cổng thay đổi, cập nhật `base_url` và `simulator_url` trong Postman.
+- **Cài đặt bị ngắt** — Đợi Docker hoặc mạng hoạt động rồi chạy lại script trong cùng thư mục. Giữ nguyên `.env` và các volume. Nếu có volume cũ nhưng thiếu `.env`, script sẽ dừng để bạn khôi phục đúng cấu hình.
+- **Máy đã có dữ liệu** — Script giữ nguyên `.env`, không chạy lại seed hoặc nhập danh mục trên database đã khởi tạo. Việc nâng cấp cấu trúc database cũ thực hiện riêng sau khi sao lưu. Không chạy `migrate:fresh` hoặc `docker compose down -v` trên máy cần giữ dữ liệu.
 
 ## Khởi động với dữ liệu hiện có
 
@@ -85,22 +108,6 @@ docker compose exec app php artisan schedule:list
 ```
 
 Khi trang mở được nhưng không tải được sản phẩm, dùng `docker compose ps -a` để xem cả các dịch vụ đã dừng. Nếu `sqlserver` đang dừng, chạy `docker compose start sqlserver` và đợi trạng thái `healthy`. Để xem các lượt xử lý VietQR gần nhất, dùng `docker compose logs --tail 10 scheduler`.
-
-## Khởi tạo lần đầu trên máy mới
-
-Chỉ thực hiện các bước sau với môi trường mới và cơ sở dữ liệu trống. Sao chép `.env.example` thành `.env`, đặt `MSSQL_SA_PASSWORD` và giữ `DB_DATABASE=TechShopDB`. Cần Docker Desktop ở chế độ Linux containers.
-
-```powershell
-docker compose build
-docker compose run --rm --no-deps app composer install --no-interaction --prefer-dist --optimize-autoloader
-docker compose run --rm --no-deps app php artisan key:generate
-docker compose up -d --wait sqlserver
-docker compose exec -T sqlserver bash -c '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -b -Q "IF DB_ID(''TechShopDB'') IS NULL CREATE DATABASE TechShopDB"'
-docker compose up -d app
-docker compose exec app php artisan migrate --seed
-docker compose up -d scheduler frontend simulator
-docker compose exec -T app php artisan provider:status
-```
 
 ## Sao lưu và khôi phục
 

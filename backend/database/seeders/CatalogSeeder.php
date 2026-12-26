@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class CatalogSeeder extends Seeder
 {
@@ -497,15 +498,16 @@ class CatalogSeeder extends Seeder
                 ]);
             }
 
-            // Seed primary image
-            if (isset($productImagesMap[$p['slug']])) {
+            // Máy mới nhận ảnh khi nhập danh mục. Chỉ dùng ảnh cũ nếu tệp còn tồn tại.
+            $imagePath = $productImagesMap[$p['slug']] ?? null;
+            if ($imagePath !== null && Storage::disk('public')->exists($imagePath)) {
                 DB::table('product_images')->updateOrInsert(
                     [
                         'product_id' => $productId,
                         'is_primary' => 1,
                     ],
                     [
-                        'image_path' => $productImagesMap[$p['slug']],
+                        'image_path' => $imagePath,
                         'sort_order' => 0,
                         'created_at' => $now,
                     ]
