@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/orders/preview**
+
+  Cần đăng nhập.
+
+  Mặc định xem trước cả giỏ. Mua ngay có thể dùng {"variant_id": 123, "quantity": 1} với mã phiên bản thực tế. Có thể thêm voucher_code. Khi thành công, Postman chỉ lưu quote_hash.
+
+  Gửi {} để mua cả giỏ hàng hoặc gửi đồng thời variant_id và quantity để mua ngay. Tối đa 20 sản phẩm mỗi đơn.
+
+  Các trường hỗ trợ • variant_id, quantity, voucher_code
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/orders/preview"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.environment.unset('quote_hash');
+      if (pm.response.code === 200) {
+        const hash = pm.response.json().data?.quote_hash;
+        if (hash) pm.environment.set('quote_hash', hash);
+      }
+    language: text/javascript
+order: 2000

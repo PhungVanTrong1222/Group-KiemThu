@@ -1,0 +1,23 @@
+$kind: http-request
+description: Dùng group để chọn vietqr, shipping, returns, cod hoặc refunds. Lấy số tiền, mã đơn và vận đơn từ đúng tác vụ.
+url: "{{simulator_url}}/api/tasks?group=vietqr&page=1"
+method: GET
+headers:
+  Accept: application/json
+  X-Provider-Panel: "1"
+  Origin: "{{simulator_url}}"
+queryParams:
+  - key: group
+    value: vietqr
+    disabled: false
+    description: Giá trị hợp lệ gồm vietqr, shipping, cod, returns, refunds
+  - key: number
+    value: "{{order_number}}"
+    disabled: true
+    description: Mã đơn hàng
+  - key: page
+    value: "1"
+    disabled: false
+    description: Số trang
+examples: ./.resources/Tra cứu tác vụ.resources/examples
+order: 4000

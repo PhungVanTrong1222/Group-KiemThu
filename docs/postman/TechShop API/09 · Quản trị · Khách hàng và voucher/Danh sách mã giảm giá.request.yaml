@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/admin/vouchers**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.vouchers
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/vouchers"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+queryParams:
+  - key: q
+    value: "{{keyword}}"
+    disabled: true
+    description: Từ khóa tìm kiếm
+  - key: status
+    value: Active
+    disabled: true
+    description: Trạng thái
+examples: ./.resources/Danh sách mã giảm giá.resources/examples
+order: 3000

@@ -1,0 +1,216 @@
+[
+  {
+    "route": "/",
+    "group": "customer",
+    "name": "home",
+    "title": "TechShop - Thiết bị công nghệ chính hãng",
+    "scripts": [
+      "/assets/js/pages/home.js"
+    ],
+    "styles": [
+      "/assets/css/storefront-pages.css",
+      "/assets/css/home.css"
+    ]
+  },
+  {
+    "route": "/products",
+    "group": "customer",
+    "name": "products",
+    "title": "Tất cả sản phẩm - TechShop",
+    "scripts": [
+      "/assets/js/pages/products.js"
+    ],
+    "styles": [
+      "/assets/css/storefront-pages.css"
+    ]
+  },
+  {
+    "route": "/products/:slug",
+    "group": "customer",
+    "name": "product-detail",
+    "title": "Chi tiết sản phẩm - TechShop",
+    "scripts": [
+      "/assets/js/pages/product-detail.js"
+    ],
+    "styles": [
+      "/assets/css/storefront-pages.css"
+    ]
+  },
+  {
+    "route": "/cart",
+    "group": "customer",
+    "name": "cart",
+    "title": "Giỏ hàng của bạn - TechShop",
+    "scripts": [
+      "/assets/js/pages/cart.js"
+    ],
+    "styles": [
+      "/assets/css/customer-pages.css"
+    ]
+  },
+  {
+    "route": "/checkout",
+    "group": "customer",
+    "name": "checkout",
+    "title": "Thanh toán đơn hàng - TechShop",
+    "scripts": [
+      "/assets/js/pages/checkout.js"
+    ],
+    "styles": [
+      "/assets/css/customer-pages.css"
+    ]
+  },
+  {
+    "route": "/orders/:orderNumber",
+    "group": "customer",
+    "name": "order-detail",
+    "title": "Chi tiết đơn hàng - TechShop",
+    "scripts": [
+      "/assets/js/core/qrcode.js",
+      "/assets/js/pages/order-detail.js"
+    ],
+    "styles": [
+      "/assets/css/customer-pages.css"
+    ]
+  },
+  {
+    "route": "/favorites",
+    "group": "customer",
+    "name": "favorites",
+    "title": "Sản phẩm yêu thích - TechShop",
+    "scripts": [
+      "/assets/js/pages/favorites.js"
+    ],
+    "styles": [
+      "/assets/css/storefront-pages.css"
+    ]
+  },
+  {
+    "route": "/account",
+    "group": "customer",
+    "name": "account",
+    "title": "Tài khoản của tôi - TechShop",
+    "scripts": [
+      "/assets/js/pages/account.js"
+    ],
+    "styles": [
+      "/assets/css/customer-pages.css"
+    ]
+  },
+  {
+    "route": "/login",
+    "group": "customer",
+    "name": "login",
+    "layout": "auth",
+    "title": "Đăng nhập tài khoản - TechShop",
+    "scripts": [
+      "/assets/js/pages/auth.js"
+    ],
+    "styles": [
+      "/assets/css/customer-pages.css",
+      "/assets/css/auth.css"
+    ]
+  },
+  {
+    "route": "/register",
+    "group": "customer",
+    "name": "register",
+    "layout": "auth",
+    "title": "Đăng ký tài khoản - TechShop",
+    "scripts": [
+      "/assets/js/pages/auth.js"
+    ],
+    "styles": [
+      "/assets/css/customer-pages.css",
+      "/assets/css/auth.css"
+    ]
+  },
+  {
+    "route": "/admin",
+    "group": "admin",
+    "name": "dashboard",
+    "title": "Tổng quan - Quản trị TechShop",
+    "page_title": "Tổng quan hệ thống",
+    "scripts": [
+      "/assets/js/admin/dashboard.js"
+    ],
+    "styles": []
+  },
+  {
+    "route": "/admin/products",
+    "group": "admin",
+    "name": "products",
+    "title": "Sản phẩm - Quản trị TechShop",
+    "page_title": "Quản lý Sản phẩm & Biến thể",
+    "scripts": [
+      "/assets/js/admin/products.js"
+    ],
+    "styles": []
+  },
+  {
+    "route": "/admin/categories",
+    "group": "admin",
+    "name": "categories",
+    "title": "Danh mục - Quản trị TechShop",
+    "page_title": "Quản lý Danh mục",
+    "scripts": [
+      "/assets/js/admin/categories.js"
+    ],
+    "styles": []
+  },
+  {
+    "route": "/admin/orders",
+    "group": "admin",
+    "name": "orders",
+    "title": "Đơn hàng - Quản trị TechShop",
+    "page_title": "Quản lý Đơn hàng",
+    "scripts": [
+      "/assets/js/admin/orders.js"
+    ],
+    "styles": []
+  },
+  {
+    "route": "/admin/payments",
+    "group": "admin",
+    "name": "payments",
+    "title": "Thanh toán - Quản trị TechShop",
+    "page_title": "Quản lý Thanh toán",
+    "scripts": [
+      "/assets/js/admin/payments.js"
+    ],
+    "styles": []
+  },
+  {
+    "route": "/admin/users",
+    "group": "admin",
+    "name": "users",
+    "title": "Người dùng - Quản trị TechShop",
+    "page_title": "Quản lý Người dùng",
+    "scripts": [
+      "/assets/js/admin/users.js"
+    ],
+    "styles": []
+  },
+  {
+    "route": "/admin/inventory",
+    "group": "admin",
+    "name": "inventory",
+    "title": "Kho hàng - Quản trị TechShop",
+    "page_title": "Quản lý Tồn kho",
+    "scripts": [
+      "/assets/js/admin/inventory.js"
+    ],
+    "styles": []
+  },
+  {
+    "route": "/admin/vouchers",
+    "group": "admin",
+    "name": "vouchers",
+    "title": "Mã giảm giá - Quản trị TechShop",
+    "page_title": "Mã giảm giá",
+    "scripts": [
+      "/assets/js/admin/vouchers.js"
+    ],
+    "styles": []
+  }
+]

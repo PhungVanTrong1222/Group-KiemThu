@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/provider/tasks**
+
+  Nội bộ Docker, cần chữ ký.
+
+  Mỗi trang tối đa 25 đơn. Không trả thông tin cá nhân người nhận.
+
+  Thành công • HTTP 200.
+url: "{{provider_url}}/api/v1/provider/tasks?group=vietqr&page=1"
+method: GET
+headers:
+  Accept: application/json
+  X-Time: "{{signed_time}}"
+  X-Signature: "{{signed_signature}}"
+queryParams:
+  - key: group
+    value: vietqr
+    disabled: false
+    description: Giá trị hợp lệ gồm vietqr, shipping, cod, returns, refunds
+  - key: number
+    value: "{{order_number}}"
+    disabled: true
+    description: Mã đơn hàng
+  - key: page
+    value: "1"
+    disabled: false
+    description: Số trang
+order: 1000

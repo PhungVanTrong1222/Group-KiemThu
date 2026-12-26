@@ -1,0 +1,8 @@
+$kind: http-request
+description: Trả ok khi dịch vụ sẵn sàng.
+url: "{{simulator_url}}/health"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Kiểm tra dịch vụ mô phỏng.resources/examples
+order: 2000

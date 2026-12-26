@@ -1,0 +1,23 @@
+$kind: http-request
+description: Điền event_id mới dạng UUID chữ thường, order_number và amount cho vietqr. Với picked_up, delivered, refused, return_arrived, thay amount bằng tracking. Với cod, dùng cả tracking và amount. Chỉ gửi lại cùng id khi kết quả đang chờ.
+url: "{{simulator_url}}/api/events"
+method: POST
+headers:
+  Accept: application/json
+  X-Provider-Panel: "1"
+  Origin: "{{simulator_url}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": "{{event_id}}",
+      "event": "vietqr",
+      "lines": [
+        {
+          "number": "{{order_number}}",
+          "amount": {{amount}}
+        }
+      ]
+    }
+order: 6000

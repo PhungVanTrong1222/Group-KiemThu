@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/admin/orders/{orderNumber}/waybill**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.orders
+
+  Khối lượng tính bằng gam. Kích thước tính bằng cm. Tạo vận đơn khi đang soạn hàng.
+
+  Trường bắt buộc • weight_g, length_cm, width_cm, height_cm
+
+  Các trường hỗ trợ • weight_g, length_cm, width_cm, height_cm
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Postman tạo Idempotency-Key khi idempotency_key trống. Nếu mất phản hồi, dùng lại last_request_key cho cùng nội dung.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/orders/{{order_number}}/waybill"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Idempotency-Key: "{{request_key}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "weight_g": 1200,
+      "length_cm": 30,
+      "width_cm": 20,
+      "height_cm": 10
+    }
+order: 4000

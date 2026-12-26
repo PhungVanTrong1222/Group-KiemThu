@@ -1,0 +1,23 @@
+$kind: http-request
+description: Yêu cầu nội bộ do Laravel gửi đến simulator. Cần chữ ký hợp lệ cho chính xác nội dung gửi đi. cod bằng 0 với đơn đã thanh toán, bằng tổng tiền thu hộ với COD.
+url: "{{simulator_url}}/internal/waybill"
+method: POST
+headers:
+  Accept: application/json
+  X-Time: "{{signed_time}}"
+  X-Signature: "{{signed_signature}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "number": "{{order_number}}",
+      "package": {
+        "height_cm": 10,
+        "length_cm": 30,
+        "weight_g": 1200,
+        "width_cm": 20
+      },
+      "cod": 0
+    }
+order: 3000

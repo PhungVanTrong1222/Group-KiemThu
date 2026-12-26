@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: http://127.0.0.1:8000/api/v1/cart
+  method: GET
+  headers:
+    Accept: application/json
+    Origin: http://127.0.0.1:8000
+    Referer: http://127.0.0.1:8000/
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "id": null,
+          "items": [],
+          "total_quantity": 0,
+          "subtotal": 0,
+          "has_unavailable_items": false
+        },
+        "meta": {}
+      }
+order: 1000

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <title>{{title}}</title>
+
+    <!-- FontAwesome 6.5.1 -->
+    <link rel="stylesheet" href="/assets/vendor/@fortawesome/fontawesome-free/css/all.min.css">
+
+    <!-- Bootstrap Icons 1.11.3 -->
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+
+    <!-- Be Vietnam Pro -->
+    <link href="/assets/vendor/@fontsource/be-vietnam-pro/font.css" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/dist/css/bootstrap.min.css">
+
+    <!-- Admin Dedicated Stylesheet -->
+    <link rel="stylesheet" href="/assets/css/ui.css">
+    <link rel="stylesheet" href="/assets/css/admin.css">
+
+    {{styles}}
+</head>
+<body>
+
+<a class="skip-content" href="#main-content">Đến nội dung chính</a>
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Điều hướng quản trị">
+        <div class="admin-brand">
+            <img src="/assets/images/favicon.svg" alt="" width="32" height="32"> TechShop
+            <button type="button" class="admin-close" aria-label="Đóng menu quản trị"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <nav>
+            <a href="/admin">
+                <i class="fa-solid fa-gauge-high"></i> Tổng quan
+            </a>
+            <span class="admin-group">Bán hàng</span>
+            <a href="/admin/orders">
+                <i class="fa-solid fa-receipt"></i> Đơn hàng
+            </a>
+            <a href="/admin/payments">
+                <i class="fa-solid fa-credit-card"></i> Thanh toán
+            </a>
+            <span class="admin-group">Sản phẩm và kho</span>
+            <a href="/admin/categories">
+                <i class="fa-solid fa-layer-group"></i> Danh mục
+            </a>
+            <a href="/admin/products">
+                <i class="fa-solid fa-box"></i> Sản phẩm
+            </a>
+            <a href="/admin/inventory">
+                <i class="fa-solid fa-warehouse"></i> Kho hàng
+            </a>
+            <span class="admin-group">Quản lý</span>
+            <a href="/admin/vouchers">
+                <i class="fa-solid fa-ticket"></i> Mã giảm giá
+            </a>
+            <a href="/admin/users">
+                <i class="fa-solid fa-users"></i> Người dùng
+            </a>
+
+            <div style="margin: 16px 14px; border-top: 1px solid rgba(255,255,255,0.08);"></div>
+
+            <a href="/" target="_blank" rel="noopener">
+                <i class="fa-solid fa-store"></i> Xem cửa hàng
+            </a>
+            <button type="button" id="adminLogoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+            </button>
+        </nav>
+    </aside>
+    <div class="admin-sidebar-overlay" id="adminSidebarOverlay" aria-hidden="true"></div>
+
+    <!-- Admin Content Area -->
+    <div class="admin-content">
+        <!-- Top bar -->
+        <header class="admin-topbar">
+            <div class="admin-topbar-title">
+                <button
+                    type="button"
+                    class="admin-nav-toggle"
+                    id="adminNavToggle"
+                    aria-label="Mở menu quản trị"
+                    aria-controls="adminSidebar"
+                    aria-expanded="false"
+                >
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <div>
+                    <div class="admin-context"><span>Quản trị <i class="bi bi-chevron-right" aria-hidden="true"></i></span><strong id="admin-section">TechShop</strong></div>
+                </div>
+            </div>
+            <div class="admin-user-pill">
+                <div class="admin-user-avatar" id="adminAvatarInitial">A</div>
+                <div>
+                    <strong id="adminUserName" style="font-size: 14px;">Quản trị viên</strong>
+                    <div><span class="admin-role-badge" id="adminUserRole">Admin</span></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main View Content -->
+        <main id="main-content" tabindex="-1">
+            {{content}}
+        </main>
+    </div>
+</div>
+
+<!-- Global Toast Container (ts-toast không xung đột với Bootstrap 5) -->
+<div id="tsToastContainer" class="ts-toast-container" aria-live="polite" aria-relevant="additions"></div>
+
+<!-- Bootstrap 5.3.3 Bundle JS -->
+<script src="/assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module" src="/assets/js/core/page.js"></script>
+<script type="module" src="/assets/js/admin/layout.js"></script>
+{{scripts}}
+</body>
+</html>

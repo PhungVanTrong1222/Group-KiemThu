@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/admin/products/{id}/variants**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.products
+
+  Trường bắt buộc • sku, variant_name, price, initial_quantity
+
+  Các trường hỗ trợ • variant_name, price, sale_price, sku, initial_quantity, options
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 201.
+url: "{{base_url}}/{{api_prefix}}/admin/products/{{product_id}}/variants"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "sku": "MOUSE-BT-WHT",
+      "variant_name": "Trắng",
+      "price": 490000,
+      "initial_quantity": 0
+    }
+order: 9000

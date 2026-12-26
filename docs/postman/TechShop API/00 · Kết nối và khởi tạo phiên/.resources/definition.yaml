@@ -1,0 +1,3 @@
+$kind: collection
+description: Chọn TechShop · Docker. Gửi GET /up để kiểm tra máy chủ. Gửi GET /sanctum/csrf-cookie trước khi đăng nhập hoặc thay đổi giỏ. Giữ cookie trong Postman.
+order: 1000

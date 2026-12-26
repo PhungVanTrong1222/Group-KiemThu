@@ -1,0 +1,70 @@
+name: TechShop · Docker
+values:
+  - key: base_url
+    value: 'http://127.0.0.1:8000'
+  - key: api_prefix
+    value: api/v1
+  - key: simulator_url
+    value: 'http://127.0.0.1:8001'
+  - key: allow_writes
+    value: 'false'
+  - key: email
+    value: ''
+  - key: password
+    value: ''
+  - key: new_password
+    value: ''
+  - key: link_token
+    value: ''
+  - key: fullname
+    value: ''
+  - key: phone
+    value: ''
+  - key: address
+    value: ''
+  - key: keyword
+    value: Legion
+  - key: product_slug
+    value: sac-nhanh-samsung-45w
+  - key: category_id
+    value: ''
+  - key: product_id
+    value: ''
+  - key: variant_id
+    value: ''
+  - key: image_id
+    value: ''
+  - key: item_id
+    value: ''
+  - key: voucher_code
+    value: ''
+  - key: voucher_id
+    value: ''
+  - key: customer_id
+    value: ''
+  - key: order_number
+    value: ''
+  - key: payment_method
+    value: COD
+  - key: quote_hash
+    value: ''
+  - key: idempotency_key
+    value: ''
+  - key: tracking
+    value: ''
+  - key: amount
+    value: ''
+  - key: event_id
+    value: ''
+  - key: simulation_token
+    value: ''
+  - key: provider_url
+    value: 'http://frontend:8081'
+  - key: signed_time
+    value: ''
+  - key: signed_signature
+    value: ''
+  - key: encoded_path
+    value: ''
+  - key: last_request_key
+    value: ''

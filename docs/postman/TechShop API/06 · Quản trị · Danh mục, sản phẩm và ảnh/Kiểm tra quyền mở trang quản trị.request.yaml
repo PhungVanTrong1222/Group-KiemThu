@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/admin/access**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.dashboard
+
+  Thành công • HTTP 204 (không có nội dung).
+url: "{{base_url}}/api/v1/admin/access"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+examples: ./.resources/Kiểm tra quyền mở trang quản trị.resources/examples
+order: 1000

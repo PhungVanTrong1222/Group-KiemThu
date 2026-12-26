@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/orders**
+
+  Cần đăng nhập.
+
+  Lấy order_number từ đơn cần xem. Chỉ trả các đơn của tài khoản đang đăng nhập.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/orders?page=1&page_size=10"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+queryParams:
+  - key: status
+    value: Pending
+    disabled: true
+    description: Trạng thái
+  - key: page
+    value: "1"
+    disabled: false
+    description: Số trang
+  - key: page_size
+    value: "10"
+    disabled: false
+    description: Số mục mỗi trang
+examples: ./.resources/Lịch sử đơn hàng.resources/examples
+order: 4000

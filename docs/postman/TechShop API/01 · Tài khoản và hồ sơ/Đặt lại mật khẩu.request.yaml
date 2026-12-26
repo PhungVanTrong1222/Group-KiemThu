@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/auth/reset-password**
+
+  Dùng khi chưa đăng nhập.
+
+  Dùng link_token dành cho đặt lại mật khẩu và new_password.
+
+  Trường bắt buộc • email, token, password, password_confirmation
+
+  Các trường hỗ trợ • email, token, password, password_confirmation
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/auth/reset-password"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{email}}",
+      "token": "{{link_token}}",
+      "password": "{{new_password}}",
+      "password_confirmation": "{{new_password}}"
+    }
+order: 8000

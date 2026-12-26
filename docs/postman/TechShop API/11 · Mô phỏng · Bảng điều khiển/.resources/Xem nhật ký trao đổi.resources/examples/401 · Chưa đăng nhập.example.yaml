@@ -1,0 +1,20 @@
+$kind: http-example
+request:
+  url: http://127.0.0.1:8001/api/journal
+  method: GET
+  headers:
+    Accept: application/json
+    X-Provider-Panel: "1"
+    Origin: http://127.0.0.1:8001
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Hãy đăng nhập tài khoản chủ cửa hàng."
+      }
+order: 1000

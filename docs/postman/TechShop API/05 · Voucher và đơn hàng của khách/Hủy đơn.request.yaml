@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/orders/{orderNumber}/cancel**
+
+  Cần đăng nhập.
+
+  Trường bắt buộc • reason
+
+  Các trường hỗ trợ • reason
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Postman tạo Idempotency-Key khi idempotency_key trống. Nếu mất phản hồi, dùng lại last_request_key cho cùng nội dung.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/orders/{{order_number}}/cancel"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Idempotency-Key: "{{request_key}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Tôi muốn đặt lại với địa chỉ nhận hàng khác."
+    }
+order: 6000

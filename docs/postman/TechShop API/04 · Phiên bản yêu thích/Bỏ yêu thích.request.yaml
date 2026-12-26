@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  **DELETE /api/v1/favorites/{variantId}**
+
+  Cần đăng nhập.
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/favorites/{{variant_id}}"
+method: DELETE
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+order: 3000

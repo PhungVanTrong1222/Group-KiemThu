@@ -1,0 +1,3 @@
+$kind: collection
+description: Mẫu hợp đồng giữa hai dịch vụ. Cần X-Time và X-Signature do bên gửi cấp cho đúng đường dẫn, truy vấn và nội dung. Không sao chép khóa ký ra khỏi Docker. Khi thao tác từ máy cá nhân, dùng nhóm 11.
+order: 14000

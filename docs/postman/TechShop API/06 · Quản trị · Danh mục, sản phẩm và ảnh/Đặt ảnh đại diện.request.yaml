@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  **PATCH /api/v1/admin/product-images/{id}/primary**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.products
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/product-images/{{image_id}}/primary"
+method: PATCH
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+order: 12000

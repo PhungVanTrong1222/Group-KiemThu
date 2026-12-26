@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  **PATCH /api/v1/admin/users/{id}/status**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.users
+
+  Khóa tài khoản cần có lý do.
+
+  Trường bắt buộc • status
+
+  Các trường hỗ trợ • status (Active / Suspended), reason
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/users/{{customer_id}}/status"
+method: PATCH
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "Suspended",
+      "reason": "Tạm khóa theo yêu cầu của chủ tài khoản."
+    }
+order: 2000

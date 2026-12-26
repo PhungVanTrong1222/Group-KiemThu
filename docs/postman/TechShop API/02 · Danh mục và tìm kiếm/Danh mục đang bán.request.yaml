@@ -1,0 +1,14 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/categories**
+
+  Có thể dùng khi chưa đăng nhập.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/categories"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+order: 1000

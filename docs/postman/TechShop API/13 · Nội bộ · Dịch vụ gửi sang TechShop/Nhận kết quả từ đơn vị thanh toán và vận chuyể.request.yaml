@@ -1,0 +1,37 @@
+$kind: http-request
+name: Nhận kết quả từ đơn vị thanh toán và vận chuyển
+description: |-
+  **POST /api/v1/provider/events**
+
+  Nội bộ Docker, cần chữ ký.
+
+  Chỉ COD hỗ trợ nhiều đơn. Các dòng cùng đợt được ghi trong một giao dịch. Khi gửi lại phải giữ nguyên mã sự kiện và nội dung JSON, ký lại với thời gian hiện tại.
+
+  Sự kiện VietQR cần số tiền đúng theo đơn. Sự kiện lấy và giao hàng cần mã vận đơn. Với COD, thêm transferred_at có múi giờ và tối đa 25 dòng.
+
+  Trường bắt buộc • id, event, lines
+
+  Các trường hỗ trợ • id, event (vietqr / picked_up / delivered / refused / return_arrived / cod), transferred_at, lines
+
+  Thành công • HTTP 200.
+url: "{{provider_url}}/api/v1/provider/events"
+method: POST
+headers:
+  Accept: application/json
+  X-Time: "{{signed_time}}"
+  X-Signature: "{{signed_signature}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": "{{event_id}}",
+      "event": "vietqr",
+      "lines": [
+        {
+          "number": "{{order_number}}",
+          "amount": {{amount}}
+        }
+      ]
+    }
+order: 2000

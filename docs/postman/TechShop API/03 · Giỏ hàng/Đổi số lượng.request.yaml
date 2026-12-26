@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  **PATCH /api/v1/cart/items/{itemId}**
+
+  Có thể dùng khi chưa đăng nhập.
+
+  Trường bắt buộc • quantity
+
+  Các trường hỗ trợ • quantity
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/cart/items/{{item_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "quantity": 2
+    }
+order: 3000

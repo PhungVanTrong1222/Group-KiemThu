@@ -1,0 +1,201 @@
+$kind: http-example
+request:
+  url: http://127.0.0.1:8000/api/v1/products?page=1&page_size=10
+  method: GET
+  headers:
+    Accept: application/json
+    Origin: http://127.0.0.1:8000
+    Referer: http://127.0.0.1:8000/
+  queryParams:
+    page: "1"
+    page_size: "10"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": [
+          {
+            "id": "39",
+            "name": "Sạc nhanh Samsung 45W",
+            "slug": "sac-nhanh-samsung-45w",
+            "brand": null,
+            "category": {
+              "id": "4",
+              "name": "Phụ kiện",
+              "slug": "phu-kien"
+            },
+            "primary_image": "/storage/products/catalog/sac-nhanh-samsung-45w/01-sac-nhanh-samsung-45w1.jpg",
+            "variant_id": "50",
+            "min_price": 990000,
+            "min_original_price": 990000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "38",
+            "name": "Samsung Galaxy Watch 6 Classic",
+            "slug": "samsung-galaxy-watch-6-classic",
+            "brand": null,
+            "category": {
+              "id": "5",
+              "name": "Đồng hồ thông minh",
+              "slug": "dong-ho-thong-minh"
+            },
+            "primary_image": "/storage/products/catalog/samsung-galaxy-watch-6-classic/01-samsung-galaxy-watch-6-classic1.jpg",
+            "variant_id": "49",
+            "min_price": 9990000,
+            "min_original_price": 9990000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "37",
+            "name": "OPPO Find X7 Ultra",
+            "slug": "oppo-find-x7-ultra",
+            "brand": "OPPO",
+            "category": {
+              "id": "1",
+              "name": "Điện thoại",
+              "slug": "dien-thoai"
+            },
+            "primary_image": "/storage/products/catalog/oppo-find-x7-ultra/01-oppo-find-x7-ultra1.jpg",
+            "variant_id": "48",
+            "min_price": 22990000,
+            "min_original_price": 22990000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "36",
+            "name": "Tai nghe True Wireless JBL Tour Pro 2",
+            "slug": "tai-nghe-true-wireless-jbl-tour-pro-2",
+            "brand": "JBL",
+            "category": {
+              "id": "6",
+              "name": "Âm thanh",
+              "slug": "am-thanh"
+            },
+            "primary_image": "/storage/products/catalog/tai-nghe-true-wireless-jbl-tour-pro-2/01-1jbl-tour-pro-2-productimage-hero-black.png",
+            "variant_id": "47",
+            "min_price": 5490000,
+            "min_original_price": 5490000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "35",
+            "name": "Loa Bluetooth JBL Charge 5",
+            "slug": "jbl-charge-5",
+            "brand": "JBL",
+            "category": {
+              "id": "6",
+              "name": "Âm thanh",
+              "slug": "am-thanh"
+            },
+            "primary_image": "/storage/products/catalog/jbl-charge-5/01-jbl-charge5-hero-green-0025-x2.png",
+            "variant_id": "46",
+            "min_price": 3990000,
+            "min_original_price": 3990000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "34",
+            "name": "Loa Bluetooth Sony ULT FIELD 1",
+            "slug": "loa-bluetooth-sony-ult-field-1",
+            "brand": "Sony",
+            "category": {
+              "id": "6",
+              "name": "Âm thanh",
+              "slug": "am-thanh"
+            },
+            "primary_image": "/storage/products/catalog/loa-bluetooth-sony-ult-field-1/01-srs-ult10-primary-image-black.webp",
+            "variant_id": "45",
+            "min_price": 2990000,
+            "min_original_price": 2990000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "33",
+            "name": "Bàn phím cơ không dây Logitech MX Mechanical Mini",
+            "slug": "ban-phim-co-khong-day-logitech-mx-mechanical-mini",
+            "brand": "Logitech",
+            "category": {
+              "id": "4",
+              "name": "Phụ kiện",
+              "slug": "phu-kien"
+            },
+            "primary_image": "/storage/products/catalog/ban-phim-co-khong-day-logitech-mx-mechanical-mini/01-mx-mechanical-mini-keyboard-top-side-view-graphite-us.png",
+            "variant_id": "44",
+            "min_price": 3290000,
+            "min_original_price": 3290000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "32",
+            "name": "Laptop Lenovo IdeaPad Slim 3 14IAH8",
+            "slug": "laptop-lenovo-ideapad-slim-3-14iah8",
+            "brand": "Lenovo",
+            "category": {
+              "id": "2",
+              "name": "Laptop",
+              "slug": "laptop"
+            },
+            "primary_image": "/storage/products/catalog/laptop-lenovo-ideapad-slim-3-14iah8/01-25784-lenovo-ideapad-slim-3-14iah8-83eq0005vn-1.jpg",
+            "variant_id": "43",
+            "min_price": 12990000,
+            "min_original_price": 12990000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "31",
+            "name": "Laptop Lenovo Legion 5 15ARP8",
+            "slug": "laptop-lenovo-legion-5-15arp8",
+            "brand": "Lenovo",
+            "category": {
+              "id": "2",
+              "name": "Laptop",
+              "slug": "laptop"
+            },
+            "primary_image": "/storage/products/catalog/laptop-lenovo-legion-5-15arp8/01-legion-5-15arp8-amd-ryzen-7-7735h-7.webp",
+            "variant_id": "42",
+            "min_price": 26490000,
+            "min_original_price": 26490000,
+            "has_sale": false,
+            "in_stock": true
+          },
+          {
+            "id": "30",
+            "name": "Laptop ASUS Zenbook 14 OLED UX3405",
+            "slug": "laptop-asus-zenbook-14-oled-ux3405",
+            "brand": "ASUS",
+            "category": {
+              "id": "2",
+              "name": "Laptop",
+              "slug": "laptop"
+            },
+            "primary_image": "/storage/products/catalog/laptop-asus-zenbook-14-oled-ux3405/01-laptop-asus-zenbook-14-oled-ux3405ma-pp151w-6.jpg",
+            "variant_id": "41",
+            "min_price": 28990000,
+            "min_original_price": 28990000,
+            "has_sale": false,
+            "in_stock": true
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "page_size": 10,
+          "total": 38,
+          "total_pages": 4
+        }
+      }
+order: 1000

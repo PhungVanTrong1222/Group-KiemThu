@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/cart/items**
+
+  Có thể dùng khi chưa đăng nhập.
+
+  Lấy variant_id từ data.variants[].id của chi tiết sản phẩm. Số lượng phải phù hợp với tồn kho.
+
+  Trường bắt buộc • variant_id, quantity
+
+  Các trường hỗ trợ • variant_id, quantity
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/cart/items"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "variant_id": {{variant_id}},
+      "quantity": 1
+    }
+order: 2000

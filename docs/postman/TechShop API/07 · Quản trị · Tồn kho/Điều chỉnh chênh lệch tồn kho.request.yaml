@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/admin/inventory/{variantId}/adjust**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.inventory
+
+  Trường bắt buộc • delta, reason
+
+  Các trường hỗ trợ • delta, reason
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Postman tạo Idempotency-Key khi idempotency_key trống. Nếu mất phản hồi, dùng lại last_request_key cho cùng nội dung.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/inventory/{{variant_id}}/adjust"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Idempotency-Key: "{{request_key}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "delta": -1,
+      "reason": "Một sản phẩm hỏng khi kiểm kê."
+    }
+order: 4000

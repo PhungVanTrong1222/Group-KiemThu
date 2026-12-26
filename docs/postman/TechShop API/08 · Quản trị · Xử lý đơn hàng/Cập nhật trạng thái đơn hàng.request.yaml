@@ -1,0 +1,37 @@
+$kind: http-request
+description: |-
+  **PATCH /api/v1/admin/orders/{orderNumber}/status**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.orders
+
+  Confirmed xác nhận COD, Processing bắt đầu soạn hàng, Returned xác nhận đã nhận lại kiện, Cancelled hủy đơn. Khi hủy cần reason, nếu thiếu hàng có thể thêm shortages dưới dạng danh sách gồm variant_id và quantity.
+
+  Chỉ gửi reason và shortages khi hủy đơn. Bắt buộc ghi lý do hủy.
+
+  Trường bắt buộc • status
+
+  Các trường hỗ trợ • status (Confirmed / Processing / Returned / Cancelled), reason, shortages
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Postman tạo Idempotency-Key khi idempotency_key trống. Nếu mất phản hồi, dùng lại last_request_key cho cùng nội dung.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/orders/{{order_number}}/status"
+method: PATCH
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Idempotency-Key: "{{request_key}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "Confirmed"
+    }
+order: 3000

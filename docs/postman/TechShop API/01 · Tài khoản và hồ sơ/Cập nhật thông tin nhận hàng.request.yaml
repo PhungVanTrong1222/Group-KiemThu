@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  **PATCH /api/v1/profile**
+
+  Cần đăng nhập.
+
+  Lưu vào hồ sơ. Có thể thêm đồng thời latitude và longitude.
+
+  Gửi cả hai tọa độ khi chọn vị trí trên bản đồ.
+
+  Trường bắt buộc • fullname
+
+  Các trường hỗ trợ • fullname, phone, address, latitude, longitude
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/profile"
+method: PATCH
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullname": "{{fullname}}",
+      "phone": "{{phone}}",
+      "address": "{{address}}"
+    }
+order: 3000

@@ -1,0 +1,15 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/favorites**
+
+  Cần đăng nhập.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/favorites"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+examples: ./.resources/Xem phiên bản yêu thích.resources/examples
+order: 1000

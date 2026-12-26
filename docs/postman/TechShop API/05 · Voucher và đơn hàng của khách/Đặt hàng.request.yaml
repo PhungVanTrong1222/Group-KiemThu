@@ -1,0 +1,48 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/orders/checkout**
+
+  Cần đăng nhập.
+
+  Kiểm tra đơn trước khi gửi. Điền fullname, phone, address khớp data.shipping_address và chọn payment_method trong data.available_payment_methods. Lặp lại đúng lựa chọn variant_id, quantity và voucher_code đã dùng khi xem trước. Thành công sẽ lưu order_number.
+
+  Gửi lại cùng lựa chọn với preview và thông tin nhận hàng đã lưu. Khi nhận lỗi QUOTE_CHANGED, tải lại báo giá và yêu cầu khách xác nhận.
+
+  Trường bắt buộc • quote_hash, fullname, phone, address, payment_method
+
+  Các trường hỗ trợ • variant_id, quantity, voucher_code, quote_hash, fullname, phone, address, payment_method (COD / VietQR), note
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Postman tạo Idempotency-Key khi idempotency_key trống. Nếu mất phản hồi, dùng lại last_request_key cho cùng nội dung.
+
+  Thành công • HTTP 201.
+url: "{{base_url}}/{{api_prefix}}/orders/checkout"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Idempotency-Key: "{{request_key}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "quote_hash": "{{quote_hash}}",
+      "fullname": "{{fullname}}",
+      "phone": "{{phone}}",
+      "address": "{{address}}",
+      "payment_method": "{{payment_method}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 201) {
+        const number = pm.response.json().data?.order_number;
+        if (number) pm.environment.set('order_number', number);
+        pm.environment.unset('quote_hash');
+      }
+    language: text/javascript
+order: 3000

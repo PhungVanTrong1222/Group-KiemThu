@@ -1,0 +1,7 @@
+$kind: http-request
+description: Dùng phần sau /media/catalog/ trong URL ảnh được cấp. Ảnh tĩnh /storage/ được Nginx phục vụ riêng.
+url: "{{base_url}}/media/catalog/{{encoded_path}}"
+method: GET
+headers:
+  Accept: image/*
+order: 3000

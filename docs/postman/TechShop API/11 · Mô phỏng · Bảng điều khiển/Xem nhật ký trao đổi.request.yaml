@@ -1,0 +1,10 @@
+$kind: http-request
+description: Đối chiếu kết quả trước khi gửi lại.
+url: "{{simulator_url}}/api/journal"
+method: GET
+headers:
+  Accept: application/json
+  X-Provider-Panel: "1"
+  Origin: "{{simulator_url}}"
+examples: ./.resources/Xem nhật ký trao đổi.resources/examples
+order: 5000

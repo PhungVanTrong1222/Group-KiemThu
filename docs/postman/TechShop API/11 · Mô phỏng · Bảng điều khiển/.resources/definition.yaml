@@ -1,0 +1,3 @@
+$kind: collection
+description: Dùng cùng máy chủ 127.0.0.1 và cùng cookie đăng nhập quản trị. Dịch vụ kiểm tra quyền và ký yêu cầu chuyển tiếp. Không nhập khóa nội bộ.
+order: 12000

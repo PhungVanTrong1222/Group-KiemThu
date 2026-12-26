@@ -1,0 +1,7 @@
+$kind: http-request
+description: Máy chủ phản hồi 200 khi khởi động thành công.
+url: "{{base_url}}/up"
+method: GET
+headers:
+  Accept: text/html
+order: 1000

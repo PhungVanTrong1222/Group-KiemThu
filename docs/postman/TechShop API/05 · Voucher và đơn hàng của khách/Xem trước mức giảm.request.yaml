@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/vouchers/preview**
+
+  Cần đăng nhập.
+
+  Trường bắt buộc • code
+
+  Các trường hỗ trợ • code
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/vouchers/preview"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "{{voucher_code}}"
+    }
+order: 1000

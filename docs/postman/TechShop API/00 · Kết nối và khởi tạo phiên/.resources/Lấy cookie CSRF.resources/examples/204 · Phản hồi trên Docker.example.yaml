@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: http://127.0.0.1:8000/sanctum/csrf-cookie
+  method: GET
+  headers:
+    Accept: application/json
+    Origin: http://127.0.0.1:8000
+    Referer: http://127.0.0.1:8000/
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: json
+    content: ""
+order: 1000

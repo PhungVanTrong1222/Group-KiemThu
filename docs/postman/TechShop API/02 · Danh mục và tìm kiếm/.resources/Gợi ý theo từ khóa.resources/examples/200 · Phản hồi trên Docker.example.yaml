@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: http://127.0.0.1:8000/api/v1/recommendations/products?q=Legion
+  method: GET
+  headers:
+    Accept: application/json
+    Origin: http://127.0.0.1:8000
+    Referer: http://127.0.0.1:8000/
+  queryParams:
+    q: Legion
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "data": {
+          "items": [
+            {
+              "id": "31",
+              "name": "Laptop Lenovo Legion 5 15ARP8",
+              "slug": "laptop-lenovo-legion-5-15arp8",
+              "brand": "Lenovo",
+              "category": {
+                "id": "2",
+                "name": "Laptop",
+                "slug": "laptop"
+              },
+              "primary_image": "/storage/products/catalog/laptop-lenovo-legion-5-15arp8/01-legion-5-15arp8-amd-ryzen-7-7735h-7.webp",
+              "variant_id": "42",
+              "min_price": 26490000,
+              "min_original_price": 26490000,
+              "has_sale": false,
+              "in_stock": true
+            }
+          ],
+          "summary": "Sản phẩm còn hàng"
+        },
+        "meta": {}
+      }
+order: 1000

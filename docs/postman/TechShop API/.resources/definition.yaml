@@ -1,0 +1,55 @@
+$kind: collection
+description: 60 thao tác API v1 theo OpenAPI và 13 yêu cầu hỗ trợ. Chọn môi trường TechShop · Docker. Bắt đầu với nhóm 00 hoặc 02. Để đăng nhập, lấy cookie CSRF rồi điền email và password cục bộ. Mặc định khóa thao tác ghi dữ liệu nghiệp vụ. Chỉ bật allow_writes cho yêu cầu đã kiểm tra. Không chạy hàng loạt.
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      // Không ghi mật khẩu, cookie hoặc thông tin đơn vào console.
+      function prepare() {
+        function stop(reason) {
+          console.warn('TechShop · ' + reason);
+          pm.execution.skipRequest();
+        }
+        const vars = pm.variables;
+        const path = vars.replaceIn(pm.request.url.getPath()).replace(/^\/api(?:\/v1)?\//, '/');
+        const method = pm.request.method;
+        const has = key => pm.request.headers.has(key);
+        const write = method !== 'GET' && !['/auth/login','/auth/logout','/orders/preview','/vouchers/preview','/internal/status'].includes(path);
+        if (write && String(pm.environment.get('allow_writes')) !== 'true') {
+          return stop('Đã khóa thao tác ghi. Kiểm tra Body và mã đối tượng rồi đặt allow_writes = true khi cần.');
+        }
+        if (has('X-Signature') && (!vars.get('signed_time') || !vars.get('signed_signature'))) {
+          return stop('Kênh nội bộ cần chữ ký hợp lệ. Thao tác trên máy cá nhân qua nhóm 11.');
+        }
+        if (path.startsWith('/simulation/') && !vars.get('simulation_token')) {
+          return stop('Kênh tương thích chưa có Bearer token. Dùng nhóm 11.');
+        }
+        if (has('X-XSRF-TOKEN')) {
+          const cookie = pm.cookies.get('XSRF-TOKEN');
+          if (!cookie) return stop('Gửi GET /sanctum/csrf-cookie ở nhóm 00 và bật cookie trước.');
+          vars.set('csrf_token',decodeURIComponent(cookie));
+        }
+        if (has('Idempotency-Key')) {
+          const key = vars.get('idempotency_key') || vars.replaceIn('{{$guid}}');
+          if (!/^[A-Za-z0-9_-]{8,100}$/.test(key)) return stop('Kiểm tra idempotency_key.');
+          vars.set('request_key',key);
+          pm.environment.set('last_request_key',key);
+        }
+        const url = vars.replaceIn(pm.request.url.toString()).split('?')[0];
+        if (/{{[^}]+}}/.test(url) || /\/$|[^:]\/\//.test(url)) return stop('Điền biến đường dẫn còn thiếu trong Environment.');
+        if (pm.request.body?.mode === 'raw') {
+          const body = pm.request.body.raw;
+          for (const name of new Set(Array.from(body.matchAll(/{{(\w+)}}/g), m => m[1]))) {
+            const raw = vars.get(name);
+            if (raw == null || raw === '') return stop('Cần điền ' + name + ' trong Environment.');
+            if (['amount','category_id','variant_id'].includes(name)) {
+              if (!/^[1-9][0-9]*$/.test(String(raw))) return stop(name + ' phải là số nguyên dương.');
+            } else {
+              vars.set(name, JSON.stringify(String(raw)).slice(1,-1));
+            }
+          }
+          try { JSON.parse(vars.replaceIn(body)); }
+          catch { return stop('Kiểm tra Body JSON và các biến trong Environment.'); }
+        }
+      }
+      prepare();
+    language: text/javascript

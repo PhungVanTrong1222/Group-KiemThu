@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/admin/products**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.products
+
+  Trường bắt buộc • name, category_id, variants
+
+  Các trường hỗ trợ • category_id, name, description, brand, specifications, status (Active / Inactive), variants
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 201.
+url: "{{base_url}}/{{api_prefix}}/admin/products"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Chuột Bluetooth",
+      "category_id": {{category_id}},
+      "status": "Inactive",
+      "variants": [
+        {
+          "sku": "MOUSE-BT-BLK",
+          "variant_name": "Đen",
+          "price": 490000,
+          "initial_quantity": 0
+        }
+      ]
+    }
+order: 7000

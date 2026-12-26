@@ -1,0 +1,91 @@
+<div class="admin-page-container">
+    <div class="admin-page-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="page-title">Người dùng</h1>
+
+        </div>
+        <div>
+            <button class="btn btn-outline-primary" id="btnReloadUsers">
+                <i class="fas fa-sync-alt me-1"></i> Làm mới
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body py-3">
+            <div class="row align-items-center">
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" id="userSearchInput" class="form-control border-start-0" placeholder="Tên, email, điện thoại" aria-label="Tìm kiếm theo họ tên, email, số điện thoại">
+                    </div>
+                </div>
+                <div class="col-md-3 mb-2 mb-md-0">
+                    <select aria-label="Vai trò" id="userRoleFilter" class="form-select">
+                        <option value="">Tất cả vai trò</option>
+                        <option value="customer">Khách hàng</option>
+                        <option value="admin">Chủ cửa hàng</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2 mb-md-0">
+                    <select aria-label="Trạng thái tài khoản" id="userStatusFilter" class="form-select">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="Active">Đang hoạt động</option>
+                        <option value="Suspended">Đã bị khóa</option>
+                    </select>
+                </div>
+                <div class="col-md-2 text-end">
+                    <button type="button" class="btn btn-primary w-100" id="btnFilterUsers">Tìm kiếm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="tableUsers">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 80px;">ID</th>
+                            <th>Họ và tên</th>
+                            <th>Email liên hệ</th>
+                            <th>Số điện thoại</th>
+                            <th class="text-center" style="width: 140px;">Vai trò</th>
+                            <th class="text-center" style="width: 150px;">Trạng thái</th>
+                            <th>Ngày tham gia</th>
+                            <th class="text-end" style="width: 160px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                                <span class="ms-2">Đang tải danh sách người dùng...</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center py-3" id="paginationUsers"></div>
+    </div>
+</div>
+
+<dialog id="user-detail" class="shop-dialog" aria-labelledby="user-detail-name">
+    <form>
+        <h2 id="user-detail-name" class="h5 fw-bold"></h2>
+        <p id="user-detail-status"></p>
+        <h3 class="h6 fw-semibold">Lịch sử tài khoản</h3>
+        <div id="user-history" class="small text-muted mb-3"></div>
+        <label for="user-reason" class="form-label"></label>
+        <textarea class="form-control mb-3" id="user-reason" maxlength="255" rows="2"></textarea>
+        <p role="alert" class="text-danger small"></p>
+        <div class="d-flex gap-2 justify-content-end">
+            <button type="button" class="btn btn-outline-secondary" autofocus>Đóng</button>
+            <button type="submit"></button>
+        </div>
+    </form>
+</dialog>

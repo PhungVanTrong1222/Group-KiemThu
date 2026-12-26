@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/simulation/{orderNumber}**
+
+  Cần Bearer token riêng.
+
+  Chỉ dùng khi máy chủ đã bật kênh cũ và có mã Bearer phù hợp. Điền event_id làm mã tham chiếu. Không dùng phiên đăng nhập thay cho token.
+
+  Chỉ có trong local và testing. Gửi tracking trừ khi event là vietqr. Thanh toán cần reference và amount. COD cần thêm transferred_at với múi giờ.
+
+  Trường bắt buộc • event
+
+  Các trường hỗ trợ • event (vietqr / cod / picked_up / delivered / refused), reference, amount, tracking, transferred_at
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/simulation/{{order_number}}"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "event": "vietqr",
+      "reference": "{{event_id}}",
+      "amount": {{amount}}
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{simulation_token}}"
+order: 1000

@@ -1,0 +1,58 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/products**
+
+  Có thể dùng khi chưa đăng nhập.
+
+  Mở Params và bật q để tìm từ khóa. Bật include_filters để xem các lựa chọn lọc. Lấy data[].slug cho product_slug.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/products?page=1&page_size=10"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+queryParams:
+  - key: include_filters
+    value: "1"
+    disabled: true
+    description: Khi bằng 1, trả thêm danh mục và thương hiệu trong meta.filters trên toàn bộ kết quả trước phân trang.
+  - key: q
+    value: "{{keyword}}"
+    disabled: true
+    description: Từ khóa tìm kiếm
+  - key: category
+    value: phu-kien
+    disabled: true
+    description: Slug danh mục
+  - key: brand
+    value: Samsung
+    disabled: true
+    description: Tên thương hiệu
+  - key: min_price
+    value: "100000"
+    disabled: true
+    description: Giá thấp nhất (đồng)
+  - key: max_price
+    value: "2000000"
+    disabled: true
+    description: Giá cao nhất (đồng)
+  - key: on_sale
+    value: "1"
+    disabled: true
+    description: Chỉ sản phẩm giảm giá
+  - key: sort
+    value: newest
+    disabled: true
+    description: Giá trị hợp lệ gồm newest, price_asc, price_desc, name_asc
+  - key: page
+    value: "1"
+    disabled: false
+    description: Số trang
+  - key: page_size
+    value: "10"
+    disabled: false
+    description: Số mục mỗi trang
+examples: ./.resources/Tìm kiếm và lọc sản phẩm.resources/examples
+order: 3000

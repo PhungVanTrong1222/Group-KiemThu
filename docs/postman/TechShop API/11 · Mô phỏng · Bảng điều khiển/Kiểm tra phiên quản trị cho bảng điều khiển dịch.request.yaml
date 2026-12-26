@@ -1,0 +1,18 @@
+$kind: http-request
+name: Kiểm tra phiên quản trị cho bảng điều khiển dịch vụ
+description: |-
+  **GET /api/v1/admin/provider-access**
+
+  Chủ cửa hàng.
+
+  Chỉ dùng ở local hoặc testing. Cần đồng thời quyền admin.orders và admin.payments.
+
+  Thành công • HTTP 204 (không có nội dung).
+url: "{{base_url}}/api/v1/admin/provider-access"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+examples: ./.resources/Kiểm tra phiên quản trị cho bảng điều khiển dịch.resources/examples
+order: 1000

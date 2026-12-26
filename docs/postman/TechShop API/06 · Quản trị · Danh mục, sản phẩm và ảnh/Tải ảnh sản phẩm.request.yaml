@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/admin/products/{id}/images**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.products
+
+  Chọn tệp ở trường image trong Body → form-data. Để Postman tự tạo Content-Type và boundary. is_primary nhận 0 hoặc 1.
+
+  Trường bắt buộc • image
+
+  Các trường hỗ trợ • image, is_primary
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 201.
+url: "{{base_url}}/{{api_prefix}}/admin/products/{{product_id}}/images"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+body:
+  type: formdata
+  content:
+    - type: file
+      key: image
+      src: ""
+      description: Chọn một tệp ảnh sản phẩm.
+    - type: text
+      key: is_primary
+      value: "0"
+      description: Đặt 1 để chọn làm ảnh đại diện.
+order: 11000

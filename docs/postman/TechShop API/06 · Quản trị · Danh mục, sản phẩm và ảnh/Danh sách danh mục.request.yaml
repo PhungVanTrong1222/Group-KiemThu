@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/admin/categories**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.categories
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/categories"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+examples: ./.resources/Danh sách danh mục.resources/examples
+order: 2000

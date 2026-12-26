@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TechShop · Điều khiển dịch vụ</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="shell"><strong><span class="mark">T</span> TechShop</strong><span class="tag">Giả lập</span><a id="shop" target="_blank" rel="noopener">Trang quản trị ↗</a></div></header>
+<div class="shell layout">
+ <aside>
+    <h2>Dịch vụ</h2>
+    <nav aria-label="Dịch vụ">
+      <button data-group="vietqr">Thanh toán VietQR</button>
+      <button data-group="shipping">Vận chuyển</button>
+      <button data-group="returns">Hàng trả về</button>
+      <button data-group="cod">Đối soát COD</button>
+      <button data-group="refunds">Hoàn tiền</button>
+      <button data-group="journal">Nhật ký sự kiện</button>
+    </nav>
+ </aside>
+ <main>
+   <div class="top"><h1>Thanh toán VietQR</h1><button id="reload">Tải lại</button></div>
+   <p id="intro"></p>
+   <div id="notice" role="status" hidden></div>
+   <div id="auth" class="panel" hidden>
+     <h2>Đăng nhập quản trị</h2>
+     <p>Đăng nhập TechShop trong cùng trình duyệt, sau đó quay lại đây và chọn Tải lại.</p>
+     <a target="_blank" rel="noopener" id="login" class="primary">Mở trang đăng nhập ↗</a>
+   </div>
+   <section id="workspace" class="panel" hidden>
+    <form id="search"><input id="number" type="search" aria-label="Mã đơn hàng" placeholder="Nhập mã đơn hàng" maxlength="50"><button>Tìm đơn</button><button id="reset" type="button">Xóa lọc</button></form>
+    <div id="batch" hidden><label><input id="all" type="checkbox"> Chọn cả trang</label><strong id="total"></strong><button id="transfer" class="primary">Chuyển tiền COD</button></div>
+    <div id="list"></div>
+    <footer><span id="count"></span><button id="prev">Trước</button><button id="next">Sau</button></footer>
+   </section>
+ </main>
+</div>
+<dialog aria-labelledby="title">
+ <form method="dialog">
+   <h2 id="title"></h2>
+   <p id="confirmBody"></p>
+   <div class="actions"><button value="cancel" autofocus>Quay lại</button><button value="ok" class="primary">Xác nhận</button></div>
+ </form>
+</dialog>
+</body></html>

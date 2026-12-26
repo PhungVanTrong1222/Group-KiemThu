@@ -1,0 +1,17 @@
+$kind: http-request
+description: Yêu cầu nội bộ do Laravel gửi đến simulator. Cần chữ ký hợp lệ cho chính xác nội dung gửi đi.
+url: "{{simulator_url}}/internal/refund"
+method: POST
+headers:
+  Accept: application/json
+  X-Time: "{{signed_time}}"
+  X-Signature: "{{signed_signature}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "number": "{{order_number}}",
+      "amount": {{amount}}
+    }
+order: 5000

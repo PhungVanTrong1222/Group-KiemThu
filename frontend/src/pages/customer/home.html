@@ -1,0 +1,53 @@
+<div class="store-home">
+    <div id="home-load-error" class="alert alert-warning" role="status" hidden>
+        Chưa tải được một số sản phẩm. <button type="button" class="btn btn-outline-dark btn-sm ms-2">Thử lại</button>
+    </div>
+    <section class="spotlight" aria-label="Sản phẩm nổi bật" aria-roledescription="Trình chiếu" aria-busy="true" data-theme="titanium">
+        <div class="spotlight-copy" aria-live="polite" aria-atomic="true">
+            <a class="spotlight-category" href="/products">Sản phẩm nổi bật</a>
+            <h1>TechShop</h1>
+            <p class="spotlight-price"></p>
+            <a class="spotlight-link" href="/products">Xem sản phẩm <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <a class="spotlight-visual" href="/products" tabindex="-1" aria-hidden="true"></a>
+        <div class="spotlight-controls" hidden>
+            <button type="button" aria-label="Sản phẩm trước"><i class="bi bi-chevron-left"></i></button>
+            <div class="spotlight-dots"></div>
+            <button type="button" aria-label="Sản phẩm tiếp theo"><i class="bi bi-chevron-right"></i></button>
+        </div>
+    </section>
+    <nav id="categoryGrid" class="category-shortcuts" aria-label="Danh mục sản phẩm"></nav>
+
+    <section class="collection" id="flashSaleSection" aria-labelledby="flashSaleTitle">
+        <div class="collection-heading">
+            <h2 id="flashSaleTitle"><i class="bi bi-fire" aria-hidden="true"></i> Ưu đãi nổi bật</h2>
+            <a href="/products?on_sale=1" aria-label="Xem tất cả ưu đãi nổi bật">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" id="flashSaleGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="collection" id="newProductsSection" aria-labelledby="newProductsTitle">
+        <div class="collection-heading">
+            <h2 id="newProductsTitle">Sản phẩm mới</h2>
+            <a href="/products?sort=newest" aria-label="Xem tất cả sản phẩm mới">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" id="newProductsGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="collection" id="premiumProductsSection" aria-labelledby="premiumProductsTitle">
+        <div class="collection-heading">
+            <h2 id="premiumProductsTitle">Thiết bị cao cấp</h2>
+            <a href="/products?sort=price_desc" aria-label="Xem tất cả thiết bị cao cấp">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="product-grid" id="premiumProductsGrid" aria-live="polite"></div>
+    </section>
+    <section class="shop-faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">Câu hỏi thường gặp</h2>
+        <div>
+            <details><summary>TechShop hỗ trợ những phương thức thanh toán nào?</summary><p>Tùy đơn hàng, bạn có thể chọn thanh toán khi nhận hàng (COD) hoặc VietQR.</p></details>
+            <details><summary>Điều gì xảy ra khi mã VietQR hết hạn?</summary><p>Đơn hàng sẽ tự hủy nếu chưa ghi nhận thanh toán khi mã hết hạn. Bạn có thể đặt lại đơn mới.</p></details>
+            <details><summary>Tôi xem trạng thái đơn hàng ở đâu?</summary><p>Sau khi đăng nhập, mở <a href="/account?tab=orders">Đơn hàng của tôi</a> để theo dõi từng đơn.</p></details>
+            <details><summary>Tôi có thể hủy đơn hàng không?</summary><p>Mở chi tiết đơn hàng. Nếu thấy nút <strong>Hủy đơn</strong>, bạn có thể chọn lý do và xác nhận hủy.</p></details>
+        </div>
+    </section>
+</div>

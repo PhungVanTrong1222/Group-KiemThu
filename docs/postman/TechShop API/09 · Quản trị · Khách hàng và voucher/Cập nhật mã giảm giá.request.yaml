@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  **PATCH /api/v1/admin/vouchers/{id}**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.vouchers
+
+  Các trường hỗ trợ • code, name, discount_type (Percentage / FixedAmount), discount_value, min_order_amount, max_discount_amount, usage_limit, per_user_limit (1), status (Active / Inactive), starts_at, ends_at
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/vouchers/{{voucher_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "Inactive"
+    }
+order: 5000

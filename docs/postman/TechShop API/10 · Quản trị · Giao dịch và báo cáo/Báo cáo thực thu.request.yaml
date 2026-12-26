@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/admin/reports/revenue**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.orders
+
+  Bật cả hai ngày để lọc theo khoảng. Ngày kết thúc không được trước ngày bắt đầu.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/reports/revenue"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+queryParams:
+  - key: from_date
+    value: 2026-12-01
+    disabled: true
+    description: Từ ngày YYYY-MM-DD
+  - key: to_date
+    value: 2026-12-25
+    disabled: true
+    description: Đến ngày YYYY-MM-DD
+examples: ./.resources/Báo cáo thực thu.resources/examples
+order: 2000

@@ -1,0 +1,152 @@
+<div class="product-detail-page" id="productDetailPage">
+    <!-- Breadcrumb (ts-breadcrumb chống đè Bootstrap 5) -->
+    <div class="ts-breadcrumb" id="productBreadcrumb">
+        <a href="/"><i class="fa-solid fa-house"></i> Trang chủ</a>
+        <span>/</span>
+        <a href="/products" id="bcCategoryLink">Sản phẩm</a>
+        <span>/</span>
+        <strong id="bcProductName">Đang tải...</strong>
+    </div>
+
+    <!-- Loading State -->
+    <div class="detail-loading-state" id="detailLoadingState">
+        <div class="spinner"></div>
+        <p>Đang tải thông tin sản phẩm...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="detail-error-state" id="detailErrorState" style="display:none;">
+        <i class="fa-solid fa-circle-exclamation error-icon"></i>
+        <h3>Không tìm thấy sản phẩm</h3>
+        <p>Sản phẩm này có thể đã ngừng kinh doanh hoặc đường dẫn không chính xác.</p>
+        <a href="/products" class="btn btn-primary"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách sản phẩm</a>
+    </div>
+
+    <!-- Main Detail Container -->
+    <div class="detail-container" id="detailContainer" style="display:none;">
+        <div class="detail-main-grid">
+            <!-- 1. Cột trái: Gallery Ảnh -->
+            <div class="detail-gallery">
+                <button type="button" class="main-image-wrapper" aria-label="Phóng to ảnh sản phẩm" aria-haspopup="dialog" id="openGallery">
+                    <img id="mainProductImage" fetchpriority="high" alt="Ảnh sản phẩm">
+                    <span class="detail-discount-badge" id="mainDiscountBadge" style="display:none;">-0%</span>
+                    <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                </button>
+                <dialog class="photo-viewer" aria-label="Ảnh sản phẩm">
+                    <button type="button" aria-label="Đóng ảnh" class="photo-close" autofocus><i class="bi bi-x-lg"></i></button>
+                    <img alt="">
+                    <div>
+                        <button type="button" aria-label="Ảnh trước"><i class="bi bi-chevron-left"></i></button>
+                        <span aria-live="polite"></span>
+                        <button type="button" aria-label="Ảnh tiếp theo"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                </dialog>
+                <div class="thumbnails-track" id="thumbnailsTrack">
+                    <!-- Sẽ render động danh sách thumbnail -->
+                </div>
+            </div>
+
+            <!-- 2. Cột phải: Thông tin & Chọn biến thể -->
+            <div class="detail-content">
+                <div class="detail-topline">
+                    <div class="brand-badge" id="productBrand">Thương hiệu</div>
+                    <button type="button" class="btn-add-favorite" id="btnAddFavorite">
+                        <i class="bi bi-heart" aria-hidden="true"></i> <span>Yêu thích</span>
+                    </button>
+                </div>
+                <h1 class="product-title" id="productTitle">Tên sản phẩm</h1>
+
+                <div class="meta-row">
+                    <div class="meta-item">SKU: <strong id="selectedSku">---</strong></div>
+                    <div class="meta-divider">•</div>
+                    <div class="meta-item" id="stockStatusWrapper">
+                        <strong id="selectedStock" class="stock-status in-stock">Còn hàng</strong>
+                    </div>
+                    <a href="#specifications" class="specs-link">Thông số <i class="bi bi-chevron-down"></i></a>
+                </div>
+
+                <!-- Box Giá -->
+                <div class="price-box">
+                    <div class="current-price" id="selectedPrice">0₫</div>
+                    <div class="original-price" id="selectedOriginalPrice" style="display:none;">0₫</div>
+                    <div class="discount-pill" id="selectedDiscountTag" style="display:none;">Tiết kiệm 0%</div>
+                </div>
+
+                <!-- Bộ chọn biến thể (Variant Selector) -->
+                <div class="variant-section" id="variantSection">
+                    <span class="visually-hidden" id="selectedVariantName" aria-live="polite"></span>
+                    <div class="variant-pills" id="variantSelector">
+                        <!-- Danh sách variant pills render từ product-detail.js -->
+                    </div>
+                </div>
+
+                <!-- Bộ chọn số lượng & Nút mua -->
+                <div class="purchase-section">
+                    <div class="quantity-group">
+                        <label for="detailQty" class="quantity-label">Số lượng</label>
+                        <div class="quantity-control">
+                            <button type="button" class="btn-qty" id="btnQtyMinus" aria-label="Giảm">-</button>
+                            <input type="number" id="detailQty" inputmode="numeric" aria-describedby="qty-limit" value="1" min="1" max="1">
+                            <button type="button" class="btn-qty" id="btnQtyPlus" aria-label="Tăng">+</button>
+                        </div>
+                        <output for="detailQty" id="qty-total"></output>
+                    </div>
+                    <p id="qty-limit" class="small text-danger" hidden></p>
+                    <div class="action-buttons-group">
+                    <div class="quick-price"><small id="quick-price-label">Đơn giá</small><strong id="quick-total"></strong></div>
+                        <button type="button" class="btn-add-cart" id="btnAddToCart" aria-label="Thêm vào giỏ hàng">
+                            <i class="fa-solid fa-cart-plus"></i><span>Thêm vào giỏ hàng</span>
+                        </button>
+                        <button type="button" class="btn-buy-now" id="btnBuyNow">
+                            <i class="fa-solid fa-bolt"></i> Mua ngay
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 3. Phần dưới: Mô tả & Bảng Thông số kỹ thuật -->
+        <div class="detail-bottom-section">
+            <div class="bottom-grid">
+                <!-- Cột mô tả -->
+                <div class="description-card">
+                    <div class="ts-card-header">
+                        <h3><i class="fa-solid fa-circle-info"></i> Mô tả sản phẩm</h3>
+                    </div>
+                    <div class="ts-card-body description-content" id="productDescription">
+                        Đang cập nhật nội dung...
+                    </div>
+                </div>
+
+                <!-- Cột thông số kỹ thuật -->
+                <div class="specs-card" id="specifications" tabindex="-1">
+                    <div class="ts-card-header">
+                        <h3><i class="fa-solid fa-microchip"></i> Thông số kỹ thuật</h3>
+                    </div>
+                    <div class="ts-card-body">
+                        <table class="specs-table" id="specsTable">
+                            <tbody id="specsTableBody">
+                                <!-- Render từ product-detail.js -->
+                            </tbody>
+                        </table>
+                        <div id="noSpecsNotice" style="display:none; color:#64748b; font-size:14px; text-align:center; padding: 20px 0;">
+                            Chưa có thông số kỹ thuật chi tiết.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Khu vực: Sản phẩm cùng danh mục -->
+        <section class="related-section" id="relatedSection">
+            <div class="section-title">
+                <h2><i class="fa-solid fa-layer-group"></i> Sản phẩm tương tự</h2>
+            </div>
+            <div class="product-grid" id="relatedProductsGrid">
+                <!-- Render từ product-detail.js -->
+            </div>
+        </section>
+    </div>
+</div>

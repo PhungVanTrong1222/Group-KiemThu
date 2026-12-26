@@ -1,0 +1,10 @@
+$kind: http-request
+description: Gửi một lần trước khi đăng nhập hoặc sửa giỏ. 204 là thành công. Postman lưu cookie và đọc lại XSRF-TOKEN ở từng yêu cầu ghi.
+url: "{{base_url}}/sanctum/csrf-cookie"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+examples: ./.resources/Lấy cookie CSRF.resources/examples
+order: 2000

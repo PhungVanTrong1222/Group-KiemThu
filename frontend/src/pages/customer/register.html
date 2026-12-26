@@ -1,0 +1,49 @@
+<main class="auth-container">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <a href="/" class="auth-logo" aria-label="TechShop, trang chủ">Tech<span>Shop</span></a>
+            <h1 id="register-title" class="h4 fw-bold mb-1 text-dark">Tạo tài khoản mới</h1>
+            <p id="register-hint" class="text-muted small">Nhập email để nhận liên kết xác minh.</p>
+        </div>
+        <div id="auth-alert" class="alert py-2 px-3 small rounded-3 border-0" role="alert"></div>
+
+        <form id="register-form" novalidate>
+            <div class="auth-field mb-3" hidden>
+                <label for="reg-fullname" class="form-label fw-semibold small text-dark">Họ và tên <span class="text-danger">*</span></label>
+                <input type="text" class="form-control ts-form-control" id="reg-fullname" name="fullname" placeholder="Nhập họ và tên" required maxlength="150" autocomplete="name" aria-describedby="reg-fullname-error" disabled>
+                <div class="field-error" id="reg-fullname-error"></div>
+            </div>
+            <div class="auth-field mb-3">
+                <label for="reg-email" class="form-label fw-semibold small text-dark">Địa chỉ email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control ts-form-control" id="reg-email" name="email" placeholder="name@example.com" required maxlength="320" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="reg-email-error">
+                <div class="field-error" id="reg-email-error"></div>
+            </div>
+            <div class="auth-field mb-3" hidden>
+                <label for="reg-phone" class="form-label fw-semibold small text-dark">Số điện thoại <span class="fw-normal text-muted">(tùy chọn)</span></label>
+                <input type="tel" class="form-control ts-form-control" id="reg-phone" name="phone" placeholder="Nhập số điện thoại" maxlength="20" autocomplete="tel" aria-describedby="reg-phone-error" disabled>
+                <div class="field-error" id="reg-phone-error"></div>
+            </div>
+            <div class="auth-field mb-3" hidden>
+                <label for="reg-password" class="form-label fw-semibold small text-dark mb-1"><span id="reg-password-label">Mật khẩu</span> <span class="text-danger">*</span></label>
+                <div class="password-field">
+                    <input type="password" class="form-control ts-form-control" id="reg-password" name="password" placeholder="Từ 15 đến 64 ký tự" required minlength="15" maxlength="64" autocomplete="new-password" aria-describedby="reg-password-error" disabled>
+                    <button class="btn-toggle-pwd" type="button" aria-controls="reg-password" aria-label="Hiện mật khẩu" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+                <div class="field-error" id="reg-password-error"></div>
+            </div>
+            <div class="auth-field mb-3" hidden>
+                <label for="reg-password-confirmation" class="form-label fw-semibold small text-dark mb-1">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                <div class="password-field">
+                    <input type="password" class="form-control ts-form-control" id="reg-password-confirmation" name="password_confirmation" placeholder="Nhập lại mật khẩu" required autocomplete="new-password" aria-describedby="reg-password-confirmation-error" disabled>
+                    <button class="btn-toggle-pwd" type="button" aria-controls="reg-password-confirmation" aria-label="Hiện xác nhận mật khẩu" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+                <div class="field-error" id="reg-password-confirmation-error"></div>
+            </div>
+            <button id="btn-register-submit" type="submit" class="btn btn-auth-submit w-100 mt-2">Gửi liên kết xác minh</button>
+        </form>
+        <div class="auth-switch text-center mt-4 pt-3 border-top">
+            <span id="auth-switch-label" class="text-muted small">Đã có tài khoản?</span>
+            <a href="/login" class="fw-bold text-primary ms-1 small">Đăng nhập</a>
+        </div>
+    </div>
+</main>

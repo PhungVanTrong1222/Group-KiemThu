@@ -1,0 +1,17 @@
+# Use this workspace to collaborate
+workspace:
+  id: 818f6120-c072-454d-8d6e-adc14a534a3e
+
+localResources:
+  specs:
+    - ../docs/openapi.json
+  collections:
+    - ../docs/postman/TechShop API
+  environments:
+    - ../docs/postman/TechShop · Docker.environment.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../docs/postman/TechShop API: a1f33e42-0977-41c0-bec6-69029af8e748

@@ -1,0 +1,1218 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TechShop API",
+    "version": "1.1.0",
+    "description": "Ứng dụng web sử dụng phiên Laravel Sanctum cùng nguồn. Trước thao tác ghi đầu tiên, gọi GET /sanctum/csrf-cookie từ gốc website, giữ cookie và gửi giá trị XSRF-TOKEN đã giải mã URL qua X-XSRF-TOKEN. Gửi Accept application/json. Khi nhận 419, làm mới CSRF rồi thử lại một lần. Giỏ hàng cho phép khách chưa đăng nhập. Tiền tính bằng VND. Các thao tác quản trị luôn được kiểm tra quyền tại backend."
+  },
+  "servers": [{"url":"/api/v1"}],
+  "paths": {
+    "/admin/access": {
+      "get": {
+        "tags": ["Admin · access"],
+        "summary": "Kiểm tra quyền mở trang quản trị",
+        "description": "Yêu cầu quyền admin.dashboard",
+        "security": [{"Session":[]}],
+        "responses": {"204":{"description":"Có quyền truy cập"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/categories": {
+      "get": {
+        "tags": ["Admin · categories"],
+        "summary": "Danh sách danh mục",
+        "description": "Yêu cầu quyền admin.categories",
+        "security": [{"Session":[]}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      },
+      "post": {
+        "tags": ["Admin · categories"],
+        "summary": "Thêm danh mục",
+        "description": "Yêu cầu quyền admin.categories",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CategoryCreate"}}}},
+        "responses": {"201":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/categories/{id}": {
+      "patch": {
+        "tags": ["Admin · categories"],
+        "summary": "Cập nhật danh mục",
+        "description": "Yêu cầu quyền admin.categories",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CategoryEdit"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/inventory": {
+      "get": {
+        "tags": ["Admin · inventory"],
+        "summary": "Tra cứu tồn kho",
+        "description": "Yêu cầu quyền admin.inventory",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"stock","required":false,"schema":{"type":"string","enum":["empty","low","both"]}},{"in":"query","name":"page","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page_size","required":false,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/InventoryItemList"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/inventory/{variantId}/adjust": {
+      "post": {
+        "tags": ["Admin · inventory"],
+        "summary": "Điều chỉnh chênh lệch tồn kho",
+        "description": "Yêu cầu quyền admin.inventory",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"variantId","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Adjust"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/InventoryItem"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/inventory/{variantId}/history": {
+      "get": {
+        "tags": ["Admin · inventory"],
+        "summary": "Xem lịch sử nhập xuất",
+        "description": "Yêu cầu quyền admin.inventory",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"variantId","required":true,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/inventory/{variantId}/receive": {
+      "post": {
+        "tags": ["Admin · inventory"],
+        "summary": "Nhập thêm hàng",
+        "description": "Yêu cầu quyền admin.inventory",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"variantId","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Receive"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/InventoryItem"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/orders": {
+      "get": {
+        "tags": ["Admin · orders"],
+        "summary": "Danh sách đơn hàng",
+        "description": "Yêu cầu quyền admin.orders",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"include_work_counts","description":"Trả thêm số đơn cần xử lý trên toàn cửa hàng.","required":false,"schema":{"type":"integer","enum":[0,1]}},{"in":"query","name":"status","required":false,"schema":{"type":"string"}},{"in":"query","name":"payment_method","required":false,"schema":{"type":"string","enum":["COD","VietQR"]}},{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"page","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page_size","required":false,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/OrderSummaryList"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/orders/{orderNumber}": {
+      "get": {
+        "tags": ["Admin · orders"],
+        "summary": "Chi tiết đơn hàng",
+        "description": "Yêu cầu quyền admin.orders",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"orderNumber","required":true,"schema":{"type":"string"}}],
+        "responses": {"200":{"$ref":"#/components/responses/Order"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/orders/{orderNumber}/status": {
+      "patch": {
+        "tags": ["Admin · orders"],
+        "summary": "Cập nhật trạng thái đơn hàng",
+        "description": "Yêu cầu quyền admin.orders",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"orderNumber","required":true,"schema":{"type":"string"}},{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/OrderStatus"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/OrderChange"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/orders/{orderNumber}/waybill": {
+      "post": {
+        "tags": ["Admin · orders"],
+        "summary": "Tạo vận đơn mô phỏng",
+        "description": "Yêu cầu quyền admin.orders",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"orderNumber","required":true,"schema":{"type":"string"}},{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Waybill"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/OrderChange"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/payments": {
+      "get": {
+        "tags": ["Admin · payments"],
+        "summary": "Tra cứu giao dịch",
+        "description": "Yêu cầu quyền admin.payments",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"status","required":false,"schema":{"type":"string"}},{"in":"query","name":"method","required":false,"schema":{"type":"string","enum":["COD","VietQR"]}},{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"page","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page_size","required":false,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/product-images/{id}": {
+      "delete": {
+        "tags": ["Admin · product-images"],
+        "summary": "Xóa ảnh",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/product-images/{id}/primary": {
+      "patch": {
+        "tags": ["Admin · product-images"],
+        "summary": "Đặt ảnh đại diện",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/products": {
+      "get": {
+        "tags": ["Admin · products"],
+        "summary": "Tra cứu sản phẩm",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"status","required":false,"schema":{"type":"string"}},{"in":"query","name":"category_id","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page_size","required":false,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      },
+      "post": {
+        "tags": ["Admin · products"],
+        "summary": "Thêm sản phẩm và phiên bản",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ProductCreate"}}}},
+        "responses": {"201":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/products/{id}": {
+      "get": {
+        "tags": ["Admin · products"],
+        "summary": "Xem sản phẩm",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      },
+      "patch": {
+        "tags": ["Admin · products"],
+        "summary": "Cập nhật sản phẩm",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ProductEdit"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/products/{id}/images": {
+      "post": {
+        "tags": ["Admin · products"],
+        "summary": "Tải ảnh sản phẩm",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"multipart/form-data":{"schema":{"$ref":"#/components/schemas/ImageUpload"}}}},
+        "responses": {"201":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/products/{id}/variants": {
+      "post": {
+        "tags": ["Admin · products"],
+        "summary": "Thêm phiên bản",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VariantCreate"}}}},
+        "responses": {"201":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/reports/orders/{orderNumber}": {
+      "get": {
+        "tags": ["Admin · reports"],
+        "summary": "Tra cứu chi tiết đơn theo báo cáo",
+        "description": "Yêu cầu quyền admin.orders",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"orderNumber","required":true,"schema":{"type":"string"}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/reports/revenue": {
+      "get": {
+        "tags": ["Admin · reports"],
+        "summary": "Báo cáo thực thu",
+        "description": "Yêu cầu quyền admin.orders",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"from_date","required":false,"schema":{"type":"string","format":"date"}},{"in":"query","name":"to_date","required":false,"schema":{"type":"string","format":"date"}}],
+        "responses": {"200":{"$ref":"#/components/responses/Revenue"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "tags": ["Admin · users"],
+        "summary": "Danh sách người dùng",
+        "description": "Yêu cầu quyền admin.users",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"role","required":false,"schema":{"type":"string"}},{"in":"query","name":"status","required":false,"schema":{"type":"string"}},{"in":"query","name":"page","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page_size","required":false,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/users/{id}/status": {
+      "patch": {
+        "tags": ["Admin · users"],
+        "summary": "Khóa hoặc mở khóa tài khoản",
+        "description": "Yêu cầu quyền admin.users",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/UserStatus"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/variants/{id}": {
+      "patch": {
+        "tags": ["Admin · variants"],
+        "summary": "Cập nhật phiên bản",
+        "description": "Yêu cầu quyền admin.products",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VariantEdit"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/vouchers": {
+      "get": {
+        "tags": ["Admin · vouchers"],
+        "summary": "Danh sách mã giảm giá",
+        "description": "Yêu cầu quyền admin.vouchers",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"status","required":false,"schema":{"type":"string"}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      },
+      "post": {
+        "tags": ["Admin · vouchers"],
+        "summary": "Tạo mã giảm giá",
+        "description": "Yêu cầu quyền admin.vouchers",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VoucherCreate"}}}},
+        "responses": {"201":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/vouchers/{id}": {
+      "patch": {
+        "tags": ["Admin · vouchers"],
+        "summary": "Cập nhật mã giảm giá",
+        "description": "Yêu cầu quyền admin.vouchers",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"id","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VoucherEdit"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Đổi mật khẩu",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Password"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Đăng nhập",
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Login"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/User"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Đăng xuất",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": ["auth"],
+        "summary": "Thông tin tài khoản hiện tại",
+        "security": [{"Session":[]}],
+        "responses": {"200":{"$ref":"#/components/responses/User"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Đăng ký bằng liên kết xác minh",
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Register"}}}},
+        "responses": {"201":{"$ref":"#/components/responses/User"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Đặt lại mật khẩu",
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Reset"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/auth/send-link": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Gửi liên kết đăng ký hoặc đặt lại mật khẩu",
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Link"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/brands": {
+      "get": {
+        "tags": ["brands"],
+        "summary": "Danh sách thương hiệu",
+        "parameters": [{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"category","required":false,"schema":{"type":"string"}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/cart": {
+      "get": {
+        "tags": ["cart"],
+        "summary": "Xem giỏ hàng",
+        "responses": {"200":{"$ref":"#/components/responses/Cart"},"default":{"$ref":"#/components/responses/Error"}}
+      },
+      "delete": {
+        "tags": ["cart"],
+        "summary": "Xóa toàn bộ giỏ hàng",
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "responses": {"200":{"$ref":"#/components/responses/Cart"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/cart/items": {
+      "post": {
+        "tags": ["cart"],
+        "summary": "Thêm phiên bản vào giỏ",
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CartItem"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Cart"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/cart/items/{itemId}": {
+      "patch": {
+        "tags": ["cart"],
+        "summary": "Đổi số lượng",
+        "parameters": [{"in":"path","name":"itemId","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Quantity"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Cart"},"default":{"$ref":"#/components/responses/Error"}}
+      },
+      "delete": {
+        "tags": ["cart"],
+        "summary": "Xóa một dòng trong giỏ",
+        "parameters": [{"in":"path","name":"itemId","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "responses": {"200":{"$ref":"#/components/responses/Cart"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": ["categories"],
+        "summary": "Danh mục đang bán",
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/favorites": {
+      "get": {
+        "tags": ["favorites"],
+        "summary": "Xem phiên bản yêu thích",
+        "security": [{"Session":[]}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/favorites/{variantId}": {
+      "post": {
+        "tags": ["favorites"],
+        "summary": "Lưu phiên bản yêu thích",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"variantId","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "responses": {"201":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      },
+      "delete": {
+        "tags": ["favorites"],
+        "summary": "Bỏ yêu thích",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"variantId","required":true,"schema":{"type":"integer","minimum":1}},{"$ref":"#/components/parameters/Xsrf"}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/orders": {
+      "get": {
+        "tags": ["orders"],
+        "summary": "Lịch sử đơn hàng",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"query","name":"status","required":false,"schema":{"type":"string"}},{"in":"query","name":"page","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page_size","required":false,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/OrderSummaryList"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/orders/checkout": {
+      "post": {
+        "tags": ["orders"],
+        "summary": "Đặt hàng",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Checkout"}}}},
+        "responses": {"201":{"$ref":"#/components/responses/Order"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/orders/preview": {
+      "post": {
+        "tags": ["orders"],
+        "summary": "Xem trước đơn hàng",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":false,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Preview"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Quote"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/orders/{orderNumber}": {
+      "get": {
+        "tags": ["orders"],
+        "summary": "Theo dõi đơn hàng",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"orderNumber","required":true,"schema":{"type":"string"}}],
+        "responses": {"200":{"$ref":"#/components/responses/Order"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/orders/{orderNumber}/cancel": {
+      "post": {
+        "tags": ["orders"],
+        "summary": "Hủy đơn",
+        "security": [{"Session":[]}],
+        "parameters": [{"in":"path","name":"orderNumber","required":true,"schema":{"type":"string"}},{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Cancel"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/OrderChange"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": ["products"],
+        "summary": "Tìm kiếm và lọc sản phẩm",
+        "parameters": [{"in":"query","name":"include_filters","description":"Khi bằng 1, trả thêm danh mục và thương hiệu trong meta.filters trên toàn bộ kết quả trước phân trang.","required":false,"schema":{"type":"integer","enum":[0,1]}},{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"category","required":false,"schema":{"type":"string"}},{"in":"query","name":"brand","required":false,"schema":{"type":"string"}},{"in":"query","name":"min_price","required":false,"schema":{"type":"number"}},{"in":"query","name":"max_price","required":false,"schema":{"type":"number"}},{"in":"query","name":"on_sale","required":false,"schema":{"type":"boolean"}},{"in":"query","name":"sort","required":false,"schema":{"type":"string","enum":["newest","price_asc","price_desc","name_asc"]}},{"in":"query","name":"page","required":false,"schema":{"type":"integer","minimum":1}},{"in":"query","name":"page_size","required":false,"schema":{"type":"integer","minimum":1}}],
+        "responses": {"200":{"$ref":"#/components/responses/ProductSummaryList"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/products/{slug}": {
+      "get": {
+        "tags": ["products"],
+        "summary": "Chi tiết sản phẩm",
+        "parameters": [{"in":"path","name":"slug","required":true,"schema":{"type":"string"}}],
+        "responses": {"200":{"$ref":"#/components/responses/ProductDetail"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/profile": {
+      "patch": {
+        "tags": ["profile"],
+        "summary": "Cập nhật thông tin nhận hàng",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Profile"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/User"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/recommendations/products": {
+      "get": {
+        "tags": ["recommendations"],
+        "summary": "Gợi ý theo từ khóa",
+        "parameters": [{"in":"query","name":"q","required":true,"schema":{"type":"string","maxLength":255,"minLength":2}}],
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/admin/provider-access": {
+      "get": {
+        "tags": ["simulation"],
+        "summary": "Kiểm tra phiên quản trị cho bảng điều khiển dịch vụ",
+        "description": "Chỉ dùng ở local hoặc testing. Cần đồng thời quyền admin.orders và admin.payments.",
+        "security": [{"Session":[]}],
+        "responses": {"204":{"description":"Phiên hợp lệ"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/provider/tasks": {
+      "get": {
+        "servers": [{"url":"http://frontend:8081/api/v1","description":"Nginx nội bộ Docker"}],
+        "tags": ["simulation"],
+        "summary": "Tra cứu đơn thuộc từng dịch vụ",
+        "description": "Mỗi trang tối đa 25 đơn. Không trả thông tin cá nhân người nhận.",
+        "security": [{"ProviderSignature":[],"ProviderTimestamp":[]}],
+        "parameters": [
+          {"in":"query","name":"group","required":true,"schema":{"type":"string","enum":["vietqr","shipping","cod","returns","refunds"]}},
+          {"in":"query","name":"number","schema":{"type":"string","maxLength":50}},
+          {"in":"query","name":"page","schema":{"type":"integer","minimum":1,"maximum":1000000}}
+        ],
+        "responses": {"200":{"description":"Danh sách đơn và thông tin phân trang","content":{"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/ProviderTask"}}}}]}}}},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/provider/events": {
+      "post": {
+        "servers": [{"url":"http://frontend:8081/api/v1","description":"Nginx nội bộ Docker"}],
+        "tags": ["simulation"],
+        "summary": "Nhận kết quả từ đơn vị thanh toán và vận chuyển",
+        "description": "Chỉ COD hỗ trợ nhiều đơn. Các dòng cùng đợt được ghi trong một giao dịch. Khi gửi lại phải giữ nguyên mã sự kiện và nội dung JSON, ký lại với thời gian hiện tại.",
+        "security": [{"ProviderSignature":[],"ProviderTimestamp":[]}],
+        "requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ProviderEvent"}}}},
+        "responses":{"200":{"description":"Kết quả từng đơn hoặc phản hồi đã lưu của cùng sự kiện","content":{"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/OrderChange"}}}}]}}}},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/simulation/{orderNumber}": {
+      "post": {
+        "tags": ["simulation"],
+        "summary": "Mô phỏng sự kiện thanh toán hoặc giao hàng",
+        "security": [{"Simulation":[]}],
+        "parameters": [{"in":"path","name":"orderNumber","required":true,"schema":{"type":"string"}}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Event"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/OrderChange"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/vouchers/preview": {
+      "post": {
+        "tags": ["vouchers"],
+        "summary": "Xem trước mức giảm",
+        "security": [{"Session":[]}],
+        "parameters": [{"$ref":"#/components/parameters/Xsrf"}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/VoucherCode"}}}},
+        "responses": {"200":{"$ref":"#/components/responses/Success"},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "Session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "techshop-e-commerce-sql-server-session",
+        "description": "Tên mẫu theo .env.example. Dùng cookie phiên do máy chủ trả về, có thể thay đổi theo SESSION_COOKIE hoặc APP_NAME."
+      },
+      "ProviderSignature":{"type":"apiKey","in":"header","name":"X-Signature","description":"HMAC-SHA256 dạng hex theo giao thức nội bộ trong docs/simulator.md."},
+      "ProviderTimestamp":{"type":"apiKey","in":"header","name":"X-Time","description":"Thời gian Unix tính theo giây. Sai lệch tối đa 60 giây."},
+      "Simulation": {"type":"http","scheme":"bearer","description":"TECHSHOP_SIMULATION_TOKEN trong môi trường mô phỏng."}
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "in": "header",
+        "name": "Idempotency-Key",
+        "description": "Dùng lại cùng mã khi gửi lại cùng thao tác. Tạo mã mới khi đổi nội dung.",
+        "schema": {"type":"string","pattern":"^[a-zA-Z0-9_-]{8,100}$"}
+      },
+      "Xsrf": {"in":"header","name":"X-XSRF-TOKEN","required":true,"schema":{"type":"string"}}
+    },
+    "responses": {
+      "ProductSummaryList": {
+        "description": "Danh sách sản phẩm",
+        "content": {"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/ProductSummary"}},"meta":{"type":"object","properties":{"filters":{"type":"object","description":"Mỗi nhóm lựa chọn áp dụng tất cả tiêu chí trừ chính nhóm đó.","properties":{"categories":{"type":"array","items":{"type":"object","properties":{"id":{"oneOf":[{"type":"string"},{"type":"integer"}]},"name":{"type":"string"},"slug":{"type":"string"}}}},"brands":{"type":"array","items":{"type":"string"}}}}}}}}]}}}
+      },
+      "ProductDetail": {
+        "description": "Thông tin sản phẩm và phiên bản",
+        "content": {"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/ProductDetail"}}}]}}}
+      },
+      "InventoryItemList": {
+        "description": "Tồn kho theo phiên bản",
+        "content": {"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/InventoryItem"}}}}]}}}
+      },
+      "InventoryItem": {
+        "description": "Tồn kho sau cập nhật",
+        "content": {"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/InventoryItem"}}}]}}}
+      },
+      "OrderSummaryList": {
+        "description": "Danh sách đơn hàng",
+        "content": {"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"type":"array","items":{"$ref":"#/components/schemas/OrderSummary"}}}}]}}}
+      },
+      "OrderChange": {
+        "description": "Kết quả xử lý đơn",
+        "content": {"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/OrderChange"}}}]}}}
+      },
+      "Success": {"description":"Thành công","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Success"}}}},
+      "Error": {
+        "description": "Lỗi xác thực, dữ liệu hoặc nghiệp vụ",
+        "content": {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+      },
+      "Order": {
+        "description": "Thành công",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/Order"}}}]
+            }
+          }
+        }
+      },
+      "Revenue": {
+        "description": "Thành công",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/Revenue"}}}]
+            }
+          }
+        }
+      },
+      "User": {
+        "description": "Thành công",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/User"}}}]
+            }
+          }
+        }
+      },
+      "Cart": {
+        "description": "Thành công",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/Cart"}}}]
+            }
+          }
+        }
+      },
+      "Quote": {
+        "description": "Thành công",
+        "content": {
+          "application/json": {
+            "schema": {
+              "allOf": [{"$ref":"#/components/schemas/Success"},{"type":"object","properties":{"data":{"$ref":"#/components/schemas/Quote"}}}]
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "ProductSummary": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string"},
+          "name": {"type":"string"},
+          "slug": {"type":"string"},
+          "category": {"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"slug":{"type":"string"}}},
+          "brand": {"type":"string","nullable":true},
+          "primary_image": {"type":"string","nullable":true},
+          "variant_id": {"type":"string","nullable":true},
+          "min_price": {"type":"number"},
+          "min_original_price": {"type":"number"},
+          "has_sale": {"type":"boolean"},
+          "in_stock": {"type":"boolean"}
+        }
+      },
+      "ProductVariant": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string"},
+          "sku": {"type":"string"},
+          "variant_name": {"type":"string"},
+          "options": {},
+          "price": {"type":"number"},
+          "sale_price": {"type":"number","nullable":true},
+          "effective_price": {"type":"number"},
+          "quantity": {"type":"integer"},
+          "in_stock": {"type":"boolean"},
+          "images": {"type":"array","items":{}}
+        }
+      },
+      "ProductDetail": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string"},
+          "name": {"type":"string"},
+          "slug": {"type":"string"},
+          "category": {"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"slug":{"type":"string"}}},
+          "brand": {"type":"string","nullable":true},
+          "description": {"type":"string","nullable":true},
+          "specifications": {},
+          "images": {"type":"array","items":{}},
+          "variants": {"type":"array","items":{"$ref":"#/components/schemas/ProductVariant"}}
+        }
+      },
+      "InventoryItem": {
+        "type": "object",
+        "properties": {
+          "variant_id": {"type":"string"},
+          "product_id": {"type":"string"},
+          "product_name": {"type":"string"},
+          "sku": {"type":"string"},
+          "variant_name": {"type":"string"},
+          "price": {"type":"number"},
+          "sale_price": {"type":"number","nullable":true},
+          "effective_price": {"type":"number"},
+          "quantity": {"type":"integer"},
+          "stock_status": {"type":"string","enum":["empty","low","normal"]},
+          "status": {"type":"string"},
+          "updated_at": {"type":"string","nullable":true}
+        }
+      },
+      "ProviderTask": {
+        "type":"object",
+        "properties":{
+          "number":{"type":"string"},"status":{"type":"string"},"expires":{"type":"string","format":"date-time","nullable":true},
+          "method":{"type":"string","enum":["COD","VietQR"]},"amount":{"type":"integer"},
+          "tracking":{"type":"string","nullable":true},"shipment":{"type":"string","nullable":true},"reference":{"type":"string"}
+        }
+      },
+      "ProviderEvent": {
+        "type":"object","required":["id","event","lines"],
+        "properties":{
+          "id":{"type":"string","format":"uuid"},
+          "event":{"type":"string","enum":["vietqr","picked_up","delivered","refused","return_arrived","cod"]},
+          "transferred_at":{"type":"string","format":"date-time","description":"Bắt buộc cho COD, chính xác tới giây, có múi giờ."},
+          "lines":{"type":"array","minItems":1,"maxItems":25,"items":{
+            "type":"object","required":["number"],"additionalProperties":false,
+            "properties":{
+              "number":{"type":"string","pattern":"^ORD-[0-9]{1,18}$"},
+              "amount":{"type":"integer","minimum":1,"description":"Bắt buộc khi nhận VietQR hoặc COD."},
+              "tracking":{"type":"string","maxLength":60,"description":"Bắt buộc trừ sự kiện VietQR."}
+            }
+          }}
+        }
+      },
+      "OrderSummary": {
+        "type": "object",
+        "properties": {
+          "receiver_name": {"type":"string","nullable":true},
+          "id": {"type":"string"},
+          "order_number": {"type":"string"},
+          "total_amount": {"oneOf":[{"type":"string"},{"type":"number"}]},
+          "order_status": {"type":"string"},
+          "payment_status": {"type":"string","nullable":true},
+          "status": {"type":"string"},
+          "payment_method": {"type":"string","enum":["COD","VietQR"]},
+          "created_at": {"type":"string","format":"date-time"}
+        }
+      },
+      "OrderChange": {
+        "type": "object",
+        "properties": {
+          "order_number": {"type":"string"},
+          "previous_status": {"type":"string"},
+          "status": {"type":"string"},
+          "reason": {"type":"string","nullable":true},
+          "tracking": {"type":"string"},
+          "updated_at": {"type":"string","format":"date-time"},
+          "cancelled_at": {"type":"string","format":"date-time"}
+        }
+      },
+      "OrderHistory": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string"},
+          "order_id": {"type":"string"},
+          "from_status": {"type":"string","nullable":true},
+          "to_status": {"type":"string"},
+          "action": {"type":"string"},
+          "reason": {"type":"string","nullable":true},
+          "created_at": {"type":"string","format":"date-time"},
+          "actor": {"type":"object","properties":{"id":{"type":"string"},"fullname":{"type":"string"},"email":{"type":"string"}},"nullable":true}
+        }
+      },
+      "Success": {
+        "type": "object",
+        "properties": {
+          "success": {"type":"boolean","enum":[true]},
+          "data": {},
+          "meta": {
+            "type": "object",
+            "properties": {
+              "page": {"type":"integer"},
+              "page_size": {"type":"integer"},
+              "total": {"type":"integer"},
+              "total_pages": {"type":"integer"},
+              "work_counts": {"type":"object","properties":{"Pending":{"type":"integer","description":"Đơn COD chờ xác nhận"},"Confirmed":{"type":"integer"},"DeliveryFailed":{"type":"integer"}}}
+            }
+          }
+        },
+        "required": ["success","data","meta"]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {"type":"boolean","enum":[false]},
+          "error": {
+            "type": "object",
+            "properties": {"code":{"type":"string"},"message":{"type":"string"},"details":{}},
+            "required": ["code","message"]
+          }
+        },
+        "required": ["success","error"]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string"},
+          "email": {"type":"string","format":"email"},
+          "fullname": {"type":"string","maxLength":150},
+          "role": {"type":"string","nullable":true},
+          "permissions": {"type":"array","items":{"type":"string"}},
+          "phone": {"type":"string","nullable":true},
+          "address": {"type":"string","nullable":true},
+          "latitude": {},
+          "longitude": {},
+          "cart_adjustments": {"type":"array","items":{}}
+        }
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "fullname": {"type":"string","maxLength":150},
+          "phone": {"type":"string","maxLength":20,"nullable":true},
+          "address": {"type":"string","maxLength":500,"nullable":true},
+          "latitude": {"type":"number","minimum":-90,"maximum":90,"nullable":true},
+          "longitude": {"type":"number","minimum":-180,"maximum":180,"nullable":true}
+        },
+        "required": ["fullname"],
+        "description": "Gửi cả hai tọa độ khi chọn vị trí trên bản đồ."
+      },
+      "Login": {
+        "type": "object",
+        "properties": {"email":{"type":"string","format":"email"},"password":{"type":"string","format":"password"}},
+        "required": ["email","password"]
+      },
+      "Register": {
+        "type": "object",
+        "properties": {
+          "email": {"type":"string","format":"email"},
+          "token": {"type":"string","maxLength":64,"minLength":64},
+          "password": {"type":"string","maxLength":64,"minLength":15,"format":"password"},
+          "password_confirmation": {"type":"string","maxLength":64,"minLength":15,"format":"password"},
+          "fullname": {"type":"string","maxLength":150},
+          "phone": {"type":"string","maxLength":20,"nullable":true}
+        },
+        "required": ["email","token","password","password_confirmation","fullname"]
+      },
+      "Reset": {
+        "type": "object",
+        "properties": {
+          "email": {"type":"string","format":"email"},
+          "token": {"type":"string","maxLength":64,"minLength":64},
+          "password": {"type":"string","maxLength":64,"minLength":15,"format":"password"},
+          "password_confirmation": {"type":"string","maxLength":64,"minLength":15,"format":"password"}
+        },
+        "required": ["email","token","password","password_confirmation"]
+      },
+      "Link": {
+        "type": "object",
+        "properties": {"email":{"type":"string","format":"email"},"purpose":{"type":"string","enum":["register","reset"]}},
+        "required": ["email","purpose"]
+      },
+      "Password": {
+        "type": "object",
+        "properties": {
+          "current_password": {"type":"string","format":"password"},
+          "new_password": {"type":"string","maxLength":64,"minLength":15,"format":"password"},
+          "new_password_confirmation": {"type":"string","maxLength":64,"minLength":15,"format":"password"}
+        },
+        "required": ["current_password","new_password","new_password_confirmation"]
+      },
+      "Cart": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","nullable":true},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string"},
+                "variant_id": {"type":"string"},
+                "product_name": {"type":"string"},
+                "variant_name": {"type":"string"},
+                "quantity": {"type":"integer"},
+                "effective_price": {"type":"number"},
+                "available_stock": {"type":"integer"},
+                "subtotal": {"type":"number"},
+                "is_available": {"type":"boolean"}
+              }
+            }
+          },
+          "total_quantity": {"type":"integer"},
+          "subtotal": {"type":"number"},
+          "has_unavailable_items": {"type":"boolean"}
+        }
+      },
+      "CartItem": {
+        "type": "object",
+        "properties": {"variant_id":{"type":"integer","minimum":1},"quantity":{"type":"integer","minimum":1,"maximum":99}},
+        "required": ["variant_id","quantity"]
+      },
+      "Quantity": {"type":"object","properties":{"quantity":{"type":"integer","minimum":1,"maximum":99}},"required":["quantity"]},
+      "VoucherCode": {"type":"object","properties":{"code":{"type":"string","maxLength":50}},"required":["code"]},
+      "Preview": {
+        "type": "object",
+        "properties": {
+          "variant_id": {"type":"integer","minimum":1},
+          "quantity": {"type":"integer","minimum":1,"maximum":20},
+          "voucher_code": {"type":"string","maxLength":50,"nullable":true}
+        },
+        "description": "Gửi {} để mua cả giỏ hàng hoặc gửi đồng thời variant_id và quantity để mua ngay. Tối đa 20 sản phẩm mỗi đơn."
+      },
+      "Quote": {
+        "type": "object",
+        "properties": {
+          "subtotal": {"type":"number"},
+          "total_amount": {"type":"number"},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "variant_id": {},
+                "sku": {"type":"string"},
+                "product_name": {"type":"string"},
+                "image_url": {"type":"string","nullable":true},
+                "variant_name": {"type":"string"},
+                "unit_price": {"type":"number"},
+                "quantity": {"type":"integer"},
+                "subtotal": {"type":"number"}
+              }
+            }
+          },
+          "total_quantity": {"type":"integer"},
+          "voucher": {},
+          "shipping_address": {
+            "type": "object",
+            "properties": {
+              "fullname": {"type":"string","maxLength":150},
+              "phone": {"type":"string","maxLength":20,"nullable":true},
+              "address": {"type":"string","maxLength":500,"nullable":true},
+              "latitude": {},
+              "longitude": {}
+            }
+          },
+          "quote_hash": {"type":"string","maxLength":64,"minLength":64},
+          "available_payment_methods": {"description":"Chỉ cho chọn các phương thức trả về. Danh sách trống thì chưa thể đặt hàng.","type":"array","items":{"type":"string","enum":["COD","VietQR"]}},
+          "available_vouchers": {"type":"array","items":{}}
+        },
+        "required": ["quote_hash","shipping_address","total_amount","available_payment_methods"]
+      },
+      "Checkout": {
+        "type": "object",
+        "properties": {
+          "variant_id": {"type":"integer","minimum":1},
+          "quantity": {"type":"integer","minimum":1,"maximum":20},
+          "voucher_code": {"type":"string","maxLength":50,"nullable":true},
+          "quote_hash": {"type":"string","maxLength":64,"minLength":64},
+          "fullname": {"type":"string","maxLength":150},
+          "phone": {"type":"string","maxLength":20},
+          "address": {"type":"string","maxLength":500},
+          "payment_method": {"type":"string","enum":["COD","VietQR"]},
+          "note": {"type":"string","maxLength":500,"nullable":true}
+        },
+        "required": ["quote_hash","fullname","phone","address","payment_method"],
+        "description": "Gửi lại cùng lựa chọn với preview và thông tin nhận hàng đã lưu. Khi nhận lỗi QUOTE_CHANGED, tải lại báo giá và yêu cầu khách xác nhận."
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string"},
+          "order_id": {"type":"string"},
+          "order_number": {"type":"string"},
+          "status": {"type":"string"},
+          "items": {"type":"array","items":{"type":"object","properties":{"variant_id":{"type":"string","nullable":true},"product_slug":{"type":"string","nullable":true,"description":"Đường dẫn sản phẩm cho phiên bản đang công khai trong chi tiết đơn của khách hàng."}}}},
+          "subtotal": {"type":"number"},
+          "total_amount": {"type":"number"},
+          "discount_amount": {"type":"number"},
+          "shipping_fee": {"type":"number"},
+          "shipping_address": {"type":"object","properties":{}},
+          "payment_method": {"type":"string","enum":["COD","VietQR"]},
+          "payment_expires_at": {"type":"string","format":"date-time","nullable":true},
+          "created_at": {"type":"string","format":"date-time"},
+          "updated_at": {"type":"string","format":"date-time","nullable":true},
+          "allowed_actions": {"description":"Có trong chi tiết đơn, tùy người xem và trạng thái hiện tại. Máy chủ kiểm tra lại khi ghi.","type":"array","items":{"type":"string","enum":["CANCEL_ORDER","CONFIRM_ORDER","START_PROCESSING","CREATE_WAYBILL","REPORT_SHORTAGE","CONFIRM_RETURN"]}},
+          "cancelled_for_timeout": {"type":"boolean","description":"Chi tiết đơn của khách hàng, cho biết đơn bị hủy vì hết hạn VietQR."},
+          "cancelled_by": {"type":"string","nullable":true,"enum":["customer","store","timeout",null],"description":"Nguồn hủy đơn, nếu xác định được. Không bao gồm ghi chú nội bộ."},
+          "status_history": {"type":"array","items":{"$ref":"#/components/schemas/OrderHistory"}},
+          "transactions": {"type":"array","items":{"type":"object"}},
+          "seconds_left": {"type":"integer","nullable":true},
+          "payment_instructions": {
+            "type": "object",
+            "properties": {
+              "simulated": {"type":"boolean"},
+              "amount": {"type":"number"},
+              "transfer_content": {"type":"string"},
+              "payload": {"type":"string"}
+            },
+            "nullable": true
+          },
+          "payment": {
+            "type": "object",
+            "properties": {
+              "method": {"type":"string","enum":["COD","VietQR"]},
+              "status": {"type":"string"},
+              "amount": {"type":"number"},
+              "paid_at": {"type":"string","nullable":true}
+            },
+            "nullable": true
+          },
+          "shipment": {"type":"object","properties":{"tracking":{"type":"string"},"status":{"type":"string"}},"nullable":true}
+        },
+        "required": ["order_number","status","total_amount"]
+      },
+      "Cancel": {"type":"object","properties":{"reason":{"type":"string","maxLength":500}},"required":["reason"]},
+      "OrderStatus": {
+        "type": "object",
+        "properties": {
+          "status": {"type":"string","enum":["Confirmed","Processing","Returned","Cancelled"]},
+          "reason": {"type":"string","maxLength":500},
+          "shortages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"variant_id":{"type":"integer","minimum":1},"quantity":{"type":"integer","minimum":1,"maximum":20}},
+              "required": ["variant_id","quantity"]
+            },
+            "maxItems": 20
+          }
+        },
+        "required": ["status"],
+        "description": "Chỉ gửi reason và shortages khi hủy đơn. Bắt buộc ghi lý do hủy."
+      },
+      "Waybill": {
+        "type": "object",
+        "properties": {
+          "weight_g": {"type":"integer","minimum":1},
+          "length_cm": {"type":"integer","minimum":1},
+          "width_cm": {"type":"integer","minimum":1},
+          "height_cm": {"type":"integer","minimum":1}
+        },
+        "required": ["weight_g","length_cm","width_cm","height_cm"]
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "event": {"type":"string","enum":["vietqr","cod","picked_up","delivered","refused"]},
+          "reference": {"type":"string","maxLength":100},
+          "amount": {"type":"integer","minimum":1},
+          "tracking": {"type":"string","maxLength":60},
+          "transferred_at": {"type":"string","format":"date-time"}
+        },
+        "required": ["event"],
+        "description": "Chỉ có trong local và testing. Gửi tracking trừ khi event là vietqr. Thanh toán cần reference và amount. COD cần thêm transferred_at với múi giờ."
+      },
+      "CategoryCreate": {
+        "type": "object",
+        "properties": {
+          "name": {"type":"string","maxLength":100},
+          "description": {"type":"string","maxLength":500,"nullable":true},
+          "status": {"type":"string","enum":["Active","Inactive"]}
+        },
+        "required": ["name"]
+      },
+      "CategoryEdit": {
+        "type": "object",
+        "properties": {
+          "name": {"type":"string","maxLength":100},
+          "description": {"type":"string","maxLength":500,"nullable":true},
+          "status": {"type":"string","enum":["Active","Inactive"]}
+        }
+      },
+      "VariantCreate": {
+        "type": "object",
+        "properties": {
+          "variant_name": {"type":"string","maxLength":255},
+          "price": {"type":"integer","minimum":1},
+          "sale_price": {"type":"integer","minimum":1,"nullable":true},
+          "sku": {"type":"string","maxLength":100},
+          "initial_quantity": {"type":"integer","minimum":0},
+          "options": {"description":"Tối đa ba thuộc tính."}
+        },
+        "required": ["sku","variant_name","price","initial_quantity"]
+      },
+      "VariantEdit": {
+        "type": "object",
+        "properties": {
+          "variant_name": {"type":"string","maxLength":255},
+          "price": {"type":"integer","minimum":1},
+          "sale_price": {"type":"integer","minimum":1,"nullable":true},
+          "image_id": {"type":"integer","minimum":1,"nullable":true},
+          "status": {"type":"string","enum":["Active","Inactive"]}
+        }
+      },
+      "ProductCreate": {
+        "type": "object",
+        "properties": {
+          "category_id": {"type":"integer","minimum":1},
+          "name": {"type":"string","maxLength":255},
+          "description": {"type":"string","nullable":true},
+          "brand": {"type":"string","nullable":true},
+          "specifications": {},
+          "status": {"type":"string","enum":["Active","Inactive"]},
+          "variants": {"type":"array","items":{"$ref":"#/components/schemas/VariantCreate"},"minItems":1}
+        },
+        "required": ["name","category_id","variants"]
+      },
+      "ProductEdit": {
+        "type": "object",
+        "properties": {
+          "category_id": {"type":"integer","minimum":1},
+          "name": {"type":"string","maxLength":255},
+          "description": {"type":"string","nullable":true},
+          "brand": {"type":"string","nullable":true},
+          "specifications": {},
+          "status": {"type":"string","enum":["Active","Inactive"]}
+        }
+      },
+      "ImageUpload": {
+        "type": "object",
+        "properties": {"image":{"type":"string","format":"binary"},"is_primary":{"type":"boolean"}},
+        "required": ["image"]
+      },
+      "VoucherCreate": {
+        "type": "object",
+        "properties": {
+          "code": {"type":"string","maxLength":50},
+          "name": {"type":"string","maxLength":150},
+          "discount_type": {"type":"string","enum":["Percentage","FixedAmount"]},
+          "discount_value": {"type":"number"},
+          "min_order_amount": {"type":"integer","nullable":true},
+          "max_discount_amount": {"type":"integer","minimum":1,"nullable":true},
+          "usage_limit": {"type":"integer","minimum":1,"nullable":true},
+          "per_user_limit": {"type":"integer","enum":[1]},
+          "status": {"type":"string","enum":["Active","Inactive"]},
+          "starts_at": {"type":"string","nullable":true},
+          "ends_at": {"type":"string","nullable":true}
+        },
+        "required": ["code","name","discount_type","discount_value"]
+      },
+      "VoucherEdit": {
+        "type": "object",
+        "properties": {
+          "code": {"type":"string","maxLength":50},
+          "name": {"type":"string","maxLength":150},
+          "discount_type": {"type":"string","enum":["Percentage","FixedAmount"]},
+          "discount_value": {"type":"number"},
+          "min_order_amount": {"type":"integer","nullable":true},
+          "max_discount_amount": {"type":"integer","minimum":1,"nullable":true},
+          "usage_limit": {"type":"integer","minimum":1,"nullable":true},
+          "per_user_limit": {"type":"integer","enum":[1]},
+          "status": {"type":"string","enum":["Active","Inactive"]},
+          "starts_at": {"type":"string","nullable":true},
+          "ends_at": {"type":"string","nullable":true}
+        }
+      },
+      "Receive": {"type":"object","properties":{"quantity":{"type":"integer","minimum":1}},"required":["quantity"]},
+      "Adjust": {
+        "type": "object",
+        "properties": {"delta":{"type":"integer","not":{"enum":[0]}},"reason":{"type":"string","maxLength":255}},
+        "required": ["delta","reason"]
+      },
+      "UserStatus": {
+        "type": "object",
+        "properties": {"status":{"type":"string","enum":["Active","Suspended"]},"reason":{"type":"string","maxLength":255}},
+        "required": ["status"],
+        "description": "Khóa tài khoản cần có lý do."
+      },
+      "Revenue": {
+        "type": "object",
+        "properties": {
+          "from_date": {"type":"string"},
+          "to_date": {"type":"string"},
+          "total_received": {"type":"number"},
+          "all_time_received": {"type":"number"},
+          "summary_by_category_brand": {"type":"array","items":{}},
+          "daily_breakdown": {"type":"array","items":{}}
+        }
+      }
+    }
+  }
+}

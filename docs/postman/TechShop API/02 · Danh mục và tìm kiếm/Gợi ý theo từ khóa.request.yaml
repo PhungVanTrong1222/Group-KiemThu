@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/recommendations/products**
+
+  Có thể dùng khi chưa đăng nhập.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/recommendations/products?q={{keyword}}"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+queryParams:
+  - key: q
+    value: "{{keyword}}"
+    disabled: false
+    description: Từ khóa tìm kiếm
+examples: ./.resources/Gợi ý theo từ khóa.resources/examples
+order: 5000

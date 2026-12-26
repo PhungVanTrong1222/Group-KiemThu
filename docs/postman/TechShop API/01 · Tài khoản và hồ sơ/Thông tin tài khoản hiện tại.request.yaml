@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/auth/me**
+
+  Cần đăng nhập.
+
+  Kiểm tra tài khoản và quyền của phiên hiện tại.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/auth/me"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+examples: ./.resources/Thông tin tài khoản hiện tại.resources/examples
+order: 2000

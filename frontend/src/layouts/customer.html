@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <title>{{title}}</title>
+
+    <!-- FontAwesome 6.5.1 -->
+    <link rel="stylesheet" href="/assets/vendor/@fortawesome/fontawesome-free/css/all.min.css">
+
+    <!-- Bootstrap Icons 1.11.3 -->
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+
+    <!-- Be Vietnam Pro -->
+    <link href="/assets/vendor/@fontsource/be-vietnam-pro/font.css" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/dist/css/bootstrap.min.css">
+
+    <!-- Storefront Design System CSS -->
+    <link rel="stylesheet" href="/assets/css/ui.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    {{styles}}
+</head>
+<body>
+
+<a class="skip-content" href="#main-content">Đến nội dung chính</a>
+<!-- Header -->
+<header class="header">
+    <div class="container header-main">
+        <a href="/" class="logo" aria-label="TechShop, trang chủ">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i> Tech<span>Shop</span>
+        </a>
+
+        <div class="header-categories">
+            <button type="button" class="header-category-toggle" id="headerCategoryToggle" aria-label="Danh mục" aria-expanded="false" aria-controls="headerCategoryPanel">
+                <i class="bi bi-grid" aria-hidden="true"></i>
+                <span>Danh mục</span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <nav class="header-category-panel" id="headerCategoryPanel" aria-label="Danh mục sản phẩm" hidden>
+                <div class="category-menu-list" id="headerCategoryMenu">
+                    <a class="category-menu-link" href="/products">
+                        <i class="bi bi-grid" aria-hidden="true"></i> Tất cả sản phẩm
+                    </a>
+                </div>
+                <a href="/products?on_sale=1" class="category-deals">
+                    <i class="bi bi-tag" aria-hidden="true"></i> Sản phẩm giảm giá
+                    <i class="bi bi-arrow-right ms-auto" aria-hidden="true"></i>
+                </a>
+            </nav>
+        </div>
+
+        <form role="search" class="search-bar" action="/products" method="GET">
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input id="header-search-input" aria-label="Tìm kiếm sản phẩm" maxlength="255" type="search" enterkeyhint="search" name="q" placeholder="Tìm kiếm điện thoại, laptop, phụ kiện..." autocomplete="off" aria-expanded="false" aria-controls="header-ai-suggestions">
+            <button type="submit" class="search-submit-btn" aria-label="Tìm kiếm">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+            <div id="header-ai-suggestions" class="header-ai-suggestions" hidden aria-label="Gợi ý sản phẩm"></div>
+        </form>
+
+        <div class="header-actions">
+            <a href="/cart" class="action-cart-btn" aria-label="Giỏ hàng" title="Xem giỏ hàng">
+                <span class="cart-icon-wrap">
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                    <span id="headerCartBadge" class="badge-cart-count" style="display: none;">0</span>
+                </span>
+                <span class="d-none d-sm-inline">Giỏ hàng</span>
+            </a>
+
+            <div id="headerUserArea" class="header-user-wrapper"></div>
+        </div>
+    </div>
+
+</header>
+
+<!-- Main content -->
+<main class="main-content py-4" id="main-content" tabindex="-1">
+    <div class="container">
+        {{content}}
+    </div>
+</main>
+
+<!-- Toast container cho thông báo toàn cục (ts-toast không xung đột với Bootstrap 5) -->
+<div id="tsToastContainer" class="ts-toast-container" aria-live="polite" aria-relevant="additions"></div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3><i class="fa-solid fa-bolt text-warning me-1" aria-hidden="true"></i> TechShop</h3>
+                <p>Điện thoại, laptop và phụ kiện</p>
+            </div>
+            <div class="footer-col">
+                <h3>Sản phẩm</h3>
+                <ul>
+                    <li><a href="/products">Tất cả sản phẩm</a></li>
+                    <li><a href="/products?on_sale=1">Đang giảm giá</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Đơn hàng</h3>
+                <ul>
+                    <li><a href="/cart">Giỏ hàng</a></li>
+                    <li><a href="/account?tab=orders">Đơn hàng của tôi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Tài khoản</h3>
+                <ul>
+                    <li><a href="/account#profile">Thông tin cá nhân</a></li>
+                    <li><a href="/favorites">Sản phẩm yêu thích</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 TechShop</p></div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5.3.3 Bundle JS -->
+<script src="/assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module" src="/assets/js/core/page.js"></script>
+<script type="module" src="/assets/js/core/search-recommendations.js"></script>
+{{scripts}}
+</body>
+</html>

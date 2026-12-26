@@ -1,0 +1,8 @@
+$kind: http-request
+description: Cổng web chính dùng chung máy chủ với bảng điều khiển.
+url: "{{simulator_url}}/api/config"
+method: GET
+headers:
+  Accept: application/json
+examples: ./.resources/Xem cổng ứng dụng.resources/examples
+order: 3000

@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/admin/products/{id}**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.products
+
+  Dùng product_id của mẫu. Chọn image_id và variant_id trong chi tiết trước khi sửa.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/products/{{product_id}}"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+order: 6000

@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/products/{slug}**
+
+  Có thể dùng khi chưa đăng nhập.
+
+  Lấy variant_id từ data.variants[].id. Mã sản phẩm và mã phiên bản là hai giá trị khác nhau.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/products/{{product_slug}}"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+order: 4000

@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  **PATCH /api/v1/admin/categories/{id}**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.categories
+
+  Các trường hỗ trợ • name, description, status (Active / Inactive)
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/categories/{{category_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Phụ kiện máy tính"
+    }
+order: 4000

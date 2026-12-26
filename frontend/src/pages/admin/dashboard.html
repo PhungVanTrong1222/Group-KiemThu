@@ -1,0 +1,120 @@
+<div class="admin-page-container overview">
+    <div class="admin-page-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="page-title">Việc cần xử lý</h1>
+            <div id="dashboard-update" class="small text-muted mt-1" role="status"></div>
+
+        </div>
+        <div>
+            <button id="btnRefreshDashboard" class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-sync-alt me-1"></i> Làm mới
+            </button>
+        </div>
+    </div>
+
+    <nav class="work-queue mb-4" aria-label="Việc cần xử lý">
+        <a href="/admin/orders?status=Pending&amp;payment_method=COD"><i class="bi bi-clock"></i> Chờ xác nhận COD <strong data-work="Pending">…</strong></a>
+        <a href="/admin/orders?status=Confirmed"><i class="bi bi-box-seam"></i> Chờ soạn hàng <strong data-work="Confirmed">…</strong></a>
+        <a href="/admin/orders?status=DeliveryFailed"><i class="bi bi-arrow-return-left"></i> Chờ nhận lại hàng <strong data-work="DeliveryFailed">…</strong></a>
+        <a href="/admin/inventory?stock=both"><i class="bi bi-archive"></i> Cần nhập thêm <strong data-work="stock">…</strong></a>
+    </nav>
+    <nav id="kpiContainer" aria-label="Số liệu tổng quan">
+        <a href="#revenue-report"><span>Tiền hàng đã thu</span><strong id="kpiRevenue">…</strong><small>Đã trừ tiền hoàn</small></a>
+        <a href="/admin/orders"><span>Tổng đơn hàng</span><strong id="kpiOrders">…</strong></a>
+        <a href="/admin/products"><span>Sản phẩm</span><strong id="kpiProducts">…</strong></a>
+        <a href="/admin/users"><span>Tài khoản</span><strong id="kpiUsers">…</strong></a>
+    </nav>
+
+    <div class="dashboard-tables">
+        <!-- Đơn hàng gần đây -->
+        <div class="mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-bottom-0 py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <h2 class="h5 mb-0 fw-bold text-dark">
+                        <i class="fas fa-receipt text-primary me-2"></i>Đơn hàng gần đây
+                    </h2>
+                    <a href="/admin/orders" class="btn btn-sm btn-link text-primary fw-bold p-0 text-decoration-none">
+                        Xem tất cả <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" id="tableRecentOrders">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Khách hàng</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Phương thức</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thời gian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                                        <span class="ms-2">Đang tải dữ liệu đơn hàng...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cảnh báo tồn kho thấp -->
+        <div class="mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-bottom-0 py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <h2 class="h5 mb-0 fw-bold text-danger">
+                        <i class="fas fa-exclamation-triangle text-danger me-2"></i>Tồn kho thấp (≤ 5)
+                    </h2>
+                    <a href="/admin/inventory?stock=both" class="btn btn-sm btn-link text-danger fw-bold p-0 text-decoration-none">
+                        Quản lý kho <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" id="tableLowStock">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Mã SKU</th>
+                                    <th>Sản phẩm / Phiên bản</th>
+                                    <th class="text-center">Tồn kho</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="3" class="text-center py-4 text-muted">
+                                        <div class="spinner-border spinner-border-sm text-danger" role="status"></div>
+                                        <span class="ms-2">Đang kiểm tra kho hàng...</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <section id="revenue-report" class="card p-3 p-md-4" tabindex="-1">
+        <h2 class="h5">Báo cáo tiền hàng đã thu</h2>
+        <form id="report-period" class="d-flex flex-wrap gap-3 align-items-end mb-3">
+            <label>Từ ngày<input type="date" name="from_date" class="form-control"></label>
+            <label>Đến ngày<input type="date" name="to_date" class="form-control" aria-describedby="report-status"></label>
+            <button type="submit" class="btn btn-primary" aria-controls="report-results">Xem báo cáo</button>
+        </form>
+        <p id="report-status" role="status" class="small text-secondary mb-2"></p>
+        <div id="report-results" hidden>
+            <p class="d-flex flex-wrap align-items-center gap-2 mb-3">Đã thu sau giảm giá
+                <strong id="report-total" class="fs-5 text-success">—</strong>
+            </p>
+            <div class="table-responsive"><table class="table">
+                <thead><tr><th>Danh mục</th><th>Thương hiệu</th><th>Số đơn</th><th>Số lượng</th><th>Tiền hàng trước giảm</th></tr></thead>
+                <tbody id="report-rows"></tbody>
+            </table></div>
+        </div>
+    </section>

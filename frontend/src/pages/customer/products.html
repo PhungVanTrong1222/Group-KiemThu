@@ -1,0 +1,124 @@
+<div class="products-page">
+    <!-- Breadcrumb (ts-breadcrumb chống đè Bootstrap 5) -->
+    <div class="ts-breadcrumb">
+        <a href="/"><i class="fa-solid fa-house"></i> Trang chủ</a>
+        <span>/</span>
+        <strong>Sản phẩm</strong>
+        <span id="breadcrumbCategory" style="display:none;"><span>/</span> <strong id="breadcrumbCategoryName"></strong></span>
+    </div>
+
+    <dialog id="filterDialog" aria-label="Bộ lọc sản phẩm"></dialog>
+    <div class="catalog-layout">
+        <!-- 1. Bộ lọc bên trái (Sidebar Filter) -->
+        <aside class="catalog-sidebar" id="catalogSidebar" tabindex="-1" aria-label="Bộ lọc sản phẩm">
+            <div class="filter-header">
+                <h2><i class="bi bi-sliders"></i> Bộ lọc</h2>
+                <button type="button" class="btn-clear-filter" id="clearFiltersBtn" title="Đặt lại bộ lọc">
+                    <i class="fa-solid fa-rotate-left"></i> Xóa lọc
+                </button>
+                <button class="filter-dismiss" type="button" aria-label="Đóng bộ lọc"><i class="bi bi-x-lg"></i></button>
+            </div>
+
+            <!-- Danh mục -->
+            <div class="filter-group">
+                <label class="filter-label"><i class="fa-solid fa-layer-group"></i> Danh mục</label>
+                <div class="filter-radio-list" id="categoryFilterList">
+                    <label class="filter-radio-item active">
+                        <input type="radio" name="categoryFilter" value="" checked>
+                        <span>Tất cả danh mục</span>
+                    </label>
+                    <!-- Danh mục sẽ được nạp động từ Catalog API -->
+                </div>
+            </div>
+
+            <!-- Thương hiệu -->
+            <div class="filter-group">
+                <label class="filter-label"><i class="fa-solid fa-tag"></i> Thương hiệu</label>
+                <div class="filter-chips" id="brandFilterList">
+                    <button type="button" class="filter-chip active" data-brand="">Tất cả</button>
+                </div>
+            </div>
+
+            <!-- Khoảng giá -->
+            <div class="filter-group">
+                <div class="filter-label">Khoảng giá (₫)</div>
+                <div class="price-inputs">
+                    <label for="minPriceInput">Từ</label>
+                    <input type="number" inputmode="numeric" id="minPriceInput" aria-label="Từ giá (đồng)" min="0" step="1">
+                    <label for="maxPriceInput">Đến</label>
+                    <input type="number" inputmode="numeric" id="maxPriceInput" aria-label="Đến giá (đồng)" min="0" step="1">
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm btn-block w-100" id="applyPriceBtn" style="margin-top: 10px;">
+                    Áp dụng giá
+                </button>
+
+                <!-- Quick price pills -->
+                <div class="quick-price-pills">
+                    <button type="button" class="price-pill" data-min="" data-max="5000000">Đến 5 triệu</button>
+                    <button type="button" class="price-pill" data-min="5000000" data-max="15000000">5 - 15 triệu</button>
+                    <button type="button" class="price-pill" data-min="15000000" data-max="30000000">15 - 30 triệu</button>
+                    <button type="button" class="price-pill" data-min="30000000" data-max="">Từ 30 triệu</button>
+                </div>
+            </div>
+
+            <!-- Lọc ưu đãi -->
+            <div class="filter-group">
+                <label class="filter-checkbox-item">
+                    <input type="checkbox" id="filterOnSale">
+                    <span><i class="fa-solid fa-fire" style="color: #e11d48;"></i> Đang giảm giá</span>
+                </label>
+            </div>
+            <button type="button" id="closeFilters" class="btn btn-primary w-100">Xem kết quả</button>
+        </aside>
+
+        <!-- 2. Danh sách sản phẩm bên phải (Main Content) -->
+        <div class="catalog-main">
+            <div class="catalog-heading">
+                <h1 id="catalogTitle" tabindex="-1">Tất cả sản phẩm</h1>
+                <span class="results-count" id="resultsCount" role="status">Đang tải…</span>
+            </div>
+            <!-- Toolbar: Results Count, Active Chips, Sort Dropdown -->
+            <div class="catalog-toolbar">
+                <div class="toolbar-left d-flex align-items-center">
+                    <button type="button" class="btn-toggle-filter-mobile" id="toggleMobileFilterBtn" aria-haspopup="dialog" aria-controls="filterDialog" aria-expanded="false">
+                        <i class="fa-solid fa-sliders"></i> Bộ lọc
+                    </button>
+                </div>
+                <div class="toolbar-right">
+                    <label for="sortSelect" class="sort-label">Sắp xếp</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest" selected>Mới nhất</option>
+                        <option value="price_asc">Giá: Thấp đến cao</option>
+                        <option value="price_desc">Giá: Cao đến thấp</option>
+                        <option value="name_asc">Tên: A - Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Active filter chips -->
+            <div class="active-filters-bar" id="activeFiltersBar" style="display:none;">
+                <div class="active-chips-list" id="activeChipsList"></div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productsGrid">
+                <!-- Render động từ products.js -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="catalog-empty-state" id="emptyState" style="display:none;">
+                <div class="empty-icon"><i class="fa-solid fa-box-open"></i></div>
+                <h3>Không tìm thấy sản phẩm phù hợp</h3>
+                <p>Hãy thử tìm kiếm với từ khóa khác hoặc xóa bớt tiêu chí lọc hiện tại.</p>
+                <button type="button" class="btn btn-primary" id="btnResetEmptyFilters">
+                    <i class="fa-solid fa-rotate-left"></i> Xóa bộ lọc
+                </button>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div class="pagination-bar" id="paginationBar" role="navigation" aria-label="Phân trang sản phẩm">
+                <!-- Nút phân trang render từ products.js -->
+            </div>
+        </div>
+    </div>
+</div>

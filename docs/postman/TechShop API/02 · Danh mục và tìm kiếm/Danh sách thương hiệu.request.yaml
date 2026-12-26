@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/brands**
+
+  Có thể dùng khi chưa đăng nhập.
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/brands"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+queryParams:
+  - key: q
+    value: "{{keyword}}"
+    disabled: true
+    description: Từ khóa tìm kiếm
+  - key: category
+    value: phu-kien
+    disabled: true
+    description: Slug danh mục
+order: 2000

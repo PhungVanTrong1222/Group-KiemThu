@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  **POST /api/v1/auth/register**
+
+  Dùng khi chưa đăng nhập.
+
+  Dùng new_password và token đăng ký. Sau khi tạo tài khoản, đặt password cục bộ khi đăng nhập.
+
+  Trường bắt buộc • email, token, password, password_confirmation, fullname
+
+  Các trường hỗ trợ • email, token, password, password_confirmation, fullname, phone
+
+  Cần cookie CSRF từ nhóm 00.
+
+  Thành công • HTTP 201.
+url: "{{base_url}}/{{api_prefix}}/auth/register"
+method: POST
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+  X-XSRF-TOKEN: "{{csrf_token}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{email}}",
+      "token": "{{link_token}}",
+      "fullname": "{{fullname}}",
+      "password": "{{new_password}}",
+      "password_confirmation": "{{new_password}}"
+    }
+order: 7000

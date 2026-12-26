@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  **GET /api/v1/admin/orders/{orderNumber}**
+
+  Chủ cửa hàng.
+
+  Yêu cầu quyền admin.orders
+
+  Thành công • HTTP 200.
+url: "{{base_url}}/{{api_prefix}}/admin/orders/{{order_number}}"
+method: GET
+headers:
+  Accept: application/json
+  Origin: "{{base_url}}"
+  Referer: "{{base_url}}/"
+order: 2000

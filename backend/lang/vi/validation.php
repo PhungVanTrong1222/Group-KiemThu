@@ -1,0 +1,43 @@
+<?php
+
+return [
+    'required' => 'Vui lòng nhập :attribute.',
+    'required_if' => 'Vui lòng nhập :attribute.',
+    'required_with' => 'Cần nhập đủ :attribute và :values.',
+    'required_unless' => 'Vui lòng nhập :attribute.',
+    'email' => 'Vui lòng nhập địa chỉ email hợp lệ.',
+    'confirmed' => 'Phần xác nhận :attribute chưa khớp.',
+    'string' => ':attribute phải là chuỗi ký tự.',
+    'integer' => ':attribute phải là số nguyên.',
+    'numeric' => ':attribute phải là số.',
+    'array' => ':attribute phải là danh sách.',
+    'distinct' => ':attribute bị trùng.',
+    'date' => 'Vui lòng chọn ngày hợp lệ.',
+    'date_format' => 'Ngày không đúng định dạng :format.',
+    'after_or_equal' => ':attribute không được sớm hơn :date.',
+    'in' => 'Vui lòng chọn :attribute hợp lệ.',
+    'regex' => 'Định dạng :attribute không hợp lệ.',
+    'gt' => ['numeric' => ':attribute phải lớn hơn :value.'],
+    'between' => ['numeric' => ':attribute phải từ :min đến :max.'],
+    'size' => ['string' => ':attribute phải gồm :size ký tự.'],
+    'min' => [
+        'numeric' => ':attribute phải từ :min trở lên.',
+        'array' => ':attribute cần ít nhất :min mục.',
+        'string' => ':attribute cần ít nhất :min ký tự.',
+    ],
+    'max' => [
+        'numeric' => ':attribute không được vượt quá :max.',
+        'array' => ':attribute chỉ được có tối đa :max mục.',
+        'string' => ':attribute chỉ được có tối đa :max ký tự.',
+        'file' => 'Dung lượng tệp tối đa là :max KB.',
+    ],
+    'attributes' => [
+        'fullname' => 'họ tên', 'address' => 'địa chỉ', 'phone' => 'số điện thoại', 'password' => 'mật khẩu',
+        'new_password' => 'mật khẩu mới', 'current_password' => 'mật khẩu hiện tại', 'token' => 'mã xác minh',
+        'quantity' => 'số lượng', 'reason' => 'lý do', 'price' => 'giá bán', 'sale_price' => 'giá khuyến mãi',
+        'from_date' => 'ngày bắt đầu', 'to_date' => 'ngày kết thúc', 'discount_value' => 'mức giảm',
+        'usage_limit' => 'giới hạn lượt dùng', 'status' => 'trạng thái', 'variant_id' => 'mã phiên bản',
+        'weight_g' => 'khối lượng', 'height_cm' => 'chiều cao', 'width_cm' => 'chiều rộng', 'length_cm' => 'chiều dài',
+        'latitude' => 'vĩ độ', 'longitude' => 'kinh độ', 'q' => 'từ khóa',
+    ],
+];

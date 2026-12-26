@@ -1,0 +1,181 @@
+<div class="customer-page-wrapper py-4">
+    <!-- Breadcrumb chuẩn TechShop -->
+    <div class="ts-breadcrumb">
+        <a href="/"><i class="fa-solid fa-house"></i> Trang chủ</a>
+        <span>/</span>
+        <a id="checkout-source" href="/cart">Giỏ hàng</a>
+        <span>/</span>
+        <strong>Thanh toán</strong>
+    </div>
+
+    <div class="mb-4">
+        <h1 class="page-heading mb-1 fw-bold text-dark">Đặt hàng</h1>
+    </div>
+
+    <!-- Loading State -->
+    <div id="checkout-loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Đang tải...</span>
+        </div>
+        <p class="text-muted mt-2 small">Đang chuẩn bị thông tin thanh toán...</p>
+    </div>
+
+    <!-- Checkout Form & Content -->
+    <div id="checkout-content" class="row g-4 d-none">
+        <!-- Cột trái: Thông tin giao hàng & Phương thức thanh toán -->
+        <div class="col-lg-7">
+            <div id="checkout-form">
+                <!-- Khối 1: Thông tin người nhận -->
+                <div class="ts-card mb-4">
+                    <div class="ts-card-header">
+                        <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
+                            <i class="fa-solid fa-location-dot text-primary me-2"></i> 1. Thông tin giao hàng
+                        </h5>
+                    </div>
+                    <div class="ts-card-body">
+                        <div id="delivery-summary" class="d-flex align-items-start justify-content-between gap-3 mb-3 d-none">
+                            <div class="text-break">
+                                <strong id="delivery-recipient"></strong>
+                                <div id="delivery-address" class="mt-1"></div>
+                            </div>
+                            <button type="button" id="edit-delivery" class="btn btn-outline-primary btn-sm flex-shrink-0">Thay đổi</button>
+                        </div>
+                        <form id="delivery-form" class="mb-3" novalidate>
+                            <fieldset id="delivery-fields">
+                                <p class="small text-muted mb-3" id="delivery-hint"></p>
+                                <div class="mb-3">
+                                    <label for="fullname" class="form-label fw-semibold small text-dark">Họ và tên người nhận <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control ts-form-control" id="fullname" autocomplete="name" name="fullname" placeholder="Nguyễn Văn A" required maxlength="150">
+                                    <div class="invalid-feedback">Vui lòng nhập họ và tên người nhận.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label fw-semibold small text-dark">Số điện thoại liên hệ <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control ts-form-control" id="phone" autocomplete="tel" name="phone" placeholder="0912345678" required maxlength="20">
+                                    <div class="invalid-feedback">Nhập số điện thoại có ít nhất 8 ký tự.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="address" class="form-label fw-semibold small text-dark">Địa chỉ nhận hàng chi tiết <span class="text-danger">*</span></label>
+                                    <textarea class="form-control ts-form-control" id="address" autocomplete="street-address" name="address" rows="3" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố" required maxlength="500"></textarea>
+                                    <div class="invalid-feedback">Vui lòng nhập địa chỉ nhận hàng chi tiết.</div>
+                                    {{delivery_map}}
+                                </div>
+                                <p class="small text-muted">Thông tin này cũng sẽ được lưu vào hồ sơ của bạn.</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="submit" id="save-delivery" class="btn btn-primary">Lưu thông tin nhận hàng</button>
+                                    <button type="button" id="cancel-delivery" class="btn btn-outline-secondary d-none">Hủy thay đổi</button>
+                                </div>
+                            </fieldset>
+                        </form>
+                        <div id="delivery-message" role="status" class="small mb-3 d-none"></div>
+
+                        <div class="mb-0">
+                            <label for="note" class="form-label fw-semibold small text-dark">Ghi chú cho đơn hàng (tùy chọn)</label>
+                            <textarea class="form-control ts-form-control" id="note" name="note" rows="2" placeholder="Ghi chú cho cửa hàng" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khối 2: Phương thức thanh toán -->
+                <div class="ts-card mb-4">
+                    <div class="ts-card-header">
+                        <h5 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
+                            <i class="fa-solid fa-credit-card text-primary me-2"></i> 2. Phương thức thanh toán
+                        </h5>
+                    </div>
+                    <div class="ts-card-body">
+                        <fieldset id="payment-options" aria-label="Phương thức thanh toán">
+                            <label class="payment-method-card" for="payment-cod">
+                                <input type="radio" name="payment_method" id="payment-cod" value="COD" checked>
+                                <span class="payment-method-info">
+                                    <span class="payment-method-title">Thanh toán khi nhận hàng</span>
+                                    <span class="payment-method-desc">Trả tiền mặt cho người giao hàng.</span>
+                                </span>
+                                <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                            </label>
+                            <label class="payment-method-card" for="payment-vietqr">
+                                <input type="radio" name="payment_method" id="payment-vietqr" value="VietQR">
+                                <span class="payment-method-info">
+                                    <span class="payment-method-title">Chuyển khoản qua VietQR</span>
+                                    <span class="payment-method-desc">Quét mã trong vòng <span id="vietqr-duration"></span> phút sau khi đặt hàng.</span>
+                                </span>
+                                <i class="bi bi-qr-code" aria-hidden="true"></i>
+                            </label>
+                        </fieldset>
+                        <p id="payment-notice" class="small text-muted mb-1" role="status"></p>
+                        <button type="button" id="retry-payment" class="btn btn-outline-primary btn-sm" hidden>Kiểm tra lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột phải: Tóm tắt đơn hàng -->
+        <div class="col-lg-5">
+            <div class="order-summary-card p-4 sticky-top" style="top: 90px;">
+                <div tabindex="-1" class="checkout-summary-header d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+                    <h5 class="fw-bold text-dark mb-0">Đơn hàng (<span id="checkout-item-count">0</span>)</h5>
+                    <a id="edit-cart" href="/cart" class="small text-primary text-decoration-none fw-semibold">
+                        <i class="fa-solid fa-pen-to-square me-1"></i> Sửa giỏ
+                    </a>
+                </div>
+
+                <!-- Danh sách rút gọn sản phẩm -->
+                <div id="checkout-items-list" class="mb-3" style="max-height: 300px; overflow-y: auto;">
+                    <!-- Render bằng JavaScript -->
+                </div>
+
+                <hr class="my-3" style="border-color: #e2e8f0;">
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted small">Tạm tính</span>
+                    <span id="checkout-subtotal" class="fw-semibold text-dark">0 ₫</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted small">Phí vận chuyển</span>
+                    <span class="text-success fw-semibold small">0 ₫</span>
+                </div>
+
+                <div class="voucher-box border rounded-3 p-3 mb-3 bg-light-subtle" id="voucher-picker">
+                    <label for="voucher-code" class="form-label fw-semibold small mb-2">
+                        <i class="fa-solid fa-ticket text-primary me-1"></i> Mã giảm giá
+                    </label>
+                    <div class="input-group">
+                        <input type="text" class="form-control text-uppercase" id="voucher-code" aria-describedby="voucher-error" maxlength="50" autocomplete="off" placeholder="Nhập mã">
+                        <button class="btn btn-outline-primary fw-semibold" type="button" id="btn-apply-voucher">Áp dụng</button>
+                    </div>
+                    <div id="voucher-error" class="small text-danger mt-2" role="alert" hidden></div>
+                </div>
+
+                <div id="checkout-discount-row" aria-live="polite" class="d-flex align-items-center flex-wrap gap-2 mb-3 d-none">
+                    <span class="text-success fw-semibold" id="checkout-voucher-label"></span>
+                    <span id="checkout-discount-amount" class="text-success fw-semibold small">-0 ₫</span>
+                    <button type="button" class="btn btn-outline-primary btn-sm ms-auto" id="change-voucher">Đổi</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="remove-voucher">Bỏ mã</button>
+                </div>
+
+                <hr class="my-3" style="border-color: #e2e8f0;">
+
+                <div class="d-flex flex-wrap gap-1 justify-content-between align-items-baseline mb-3">
+                    <span class="fs-6 fw-bold text-dark">Tổng thanh toán</span>
+                    <span id="checkout-total-amount" class="fs-4 fw-bold text-danger">0 ₫</span>
+                </div>
+
+                <div id="checkout-actions" tabindex="-1">
+                    <p id="payment-confirmation" role="status" class="small fw-semibold text-secondary mb-2"></p>
+                    <button type="button" id="choose-method" class="btn btn-outline-primary w-100 mb-2" hidden>Chọn phương thức thanh toán</button>
+                    <p class="small text-muted d-none" id="delivery-required">Lưu thông tin nhận hàng để tiếp tục đặt hàng.</p>
+                    <button type="button" class="btn btn-outline-primary w-100" id="complete-delivery">Bổ sung địa chỉ</button>
+                    <button id="btn-submit-order" type="button" class="btn btn-place-order w-100" disabled>
+                        <i class="fa-solid fa-check me-2"></i> Xác nhận đặt hàng
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+        <div id="checkout-shortcut" class="checkout-shortcut" hidden>
+            <div><small>Tổng thanh toán</small><strong id="mobile-total"></strong></div>
+            <button type="button" id="checkout-jump" class="btn btn-primary"></button>
+        </div>
+</div>

@@ -1,0 +1,3 @@
+$kind: collection
+description: Kênh cũ. Mặc định tắt. Dùng nhóm 11 cho luồng thông thường.
+order: 13000
