@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
 
+  # Recheck the open Test -> main PR whenever the team pushes new commits.
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
   workflow_dispatch:
 
 permissions:
