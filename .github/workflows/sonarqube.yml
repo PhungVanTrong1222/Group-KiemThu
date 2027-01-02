@@ -26,4 +26,4 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            -Dsonar.qualitygate.wait=truev
+            -Dsonar.qualitygate.wait=true
